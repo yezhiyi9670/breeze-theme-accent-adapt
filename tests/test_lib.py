@@ -49,3 +49,28 @@ def test_unknown_sections_are_preserved() -> None:
     dump_color_scheme(scheme, output)
 
     assert "[SomeOtherTool]\nKey=value\n" in output.getvalue()
+
+
+def test_name_translations_are_structured() -> None:
+    scheme = load("BreezeLight.colors")
+
+    assert scheme.general.name_translations["zh_CN"] == "Breeze 微风浅色"
+
+    scheme.general.name_translations.clear()
+    scheme.general.name_translations["zh_CN"] = "Breeze Example 微风示例浅色"
+
+    output = StringIO()
+    dump_color_scheme(scheme, output)
+
+    translated_names = [
+        line for line in output.getvalue().splitlines() if line.startswith("Name[")
+    ]
+    assert translated_names == ["Name[zh_CN]=Breeze Example 微风示例浅色"]
+
+
+def test_name_translations_support_item_deletion() -> None:
+    scheme = load("BreezeLight.colors")
+
+    del scheme.general.name_translations["zh_CN"]
+
+    assert "zh_CN" not in scheme.general.name_translations

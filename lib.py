@@ -9,6 +9,7 @@ sections it does not know about intact.
 from __future__ import annotations
 
 import configparser
+import re
 from collections.abc import Mapping
 from typing import Any, TextIO, TypeVar
 
@@ -16,6 +17,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    SerializerFunctionWrapHandler,
     ValidationError,
     model_serializer,
     model_validator,
@@ -144,8 +146,16 @@ class KDEParameters(BaseModel):
     contrast: int | None = None
 
 
+_LOCALIZED_NAME = re.compile(r"Name\[(?P<locale>.+)\]")
+
+
 class General(BaseModel):
-    """The ``[General]`` section, including localized ``Name[...]`` entries."""
+    """The ``[General]`` section.
+
+    Localized names live in ``name_translations``, keyed by locale (for
+    example ``{"zh_CN": "Breeze 微风浅色"}``).  They are written back out as
+    the ``Name[locale]`` keys that KDE expects.
+    """
 
     model_config = ConfigDict(
         alias_generator=_to_pascal_case,
@@ -157,6 +167,37 @@ class General(BaseModel):
     name: str = ""
     shade_sort_column: bool | None = Field(default=None, alias="shadeSortColumn")
     accent_color: Color | None = None
+    name_translations: dict[str, str] = Field(default_factory=dict, exclude=True)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _collect_name_translations(cls, value: Any) -> Any:
+        if not isinstance(value, Mapping):
+            return value
+
+        data = dict(value)
+        translations = data.pop("name_translations", None)
+        collected: dict[str, str] = {}
+        if isinstance(translations, Mapping):
+            collected.update(
+                (str(locale), str(text)) for locale, text in translations.items()
+            )
+        for key in list(data):
+            match = _LOCALIZED_NAME.fullmatch(key)
+            if match:
+                collected[match.group("locale")] = str(data.pop(key))
+        if collected or translations is not None:
+            data["name_translations"] = collected
+        return data
+
+    @model_serializer(mode="wrap")
+    def _write_name_translations(
+        self, handler: SerializerFunctionWrapHandler
+    ) -> dict[str, Any]:
+        data = handler(self)
+        for locale, text in self.name_translations.items():
+            data[f"Name[{locale}]"] = text
+        return data
 
 
 class KDEColorScheme(BaseModel):
