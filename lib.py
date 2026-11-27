@@ -1,4 +1,4 @@
-"""Read, write, and render KDE color schemes (``.colors`` files).
+"""Read, write, render, and adapt KDE color schemes (``.colors`` files).
 
 KDE stores color schemes as KConfig INI files.  This module models the parts
 that matter when recoloring a scheme -- the ``[Colors:*]`` role sets, the
@@ -9,12 +9,15 @@ sections it does not know about intact.
 from __future__ import annotations
 
 import configparser
+import math
 import re
 from collections.abc import Mapping
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, BinaryIO, TextIO, TypeVar
 
+from coloraide import Color as ColorAideColor
+from coloraide.spaces.okhsl import Okhsl
 from PIL import Image, ImageDraw, ImageFont
 from pydantic import (
     BaseModel,
@@ -25,6 +28,9 @@ from pydantic import (
     model_serializer,
     model_validator,
 )
+
+if "okhsl" not in getattr(ColorAideColor, "CS_MAP", {}):
+    ColorAideColor.register(Okhsl())
 
 
 def _to_pascal_case(name: str) -> str:
@@ -83,6 +89,122 @@ class Color(BaseModel):
 
     def __str__(self) -> str:
         return self.to_kde()
+
+    def to_okhsl(self) -> OkHSL:
+        """Convert to OKHSL, an HSL-like view of Oklab.
+
+        Achromatic colors have no meaningful hue, so they report ``hue=0``.
+        """
+        converted = _to_coloraide(self).convert("okhsl")
+        hue, saturation, lightness = converted.coords()[:3]
+        return OkHSL(
+            hue=0.0 if not math.isfinite(hue) else hue % 360,
+            saturation=0.0 if saturation < 1e-9 else _clamp01(saturation),
+            lightness=_clamp01(lightness),
+            alpha=self.alpha,
+        )
+
+    @classmethod
+    def from_okhsl(cls, hsl: OkHSL) -> Color:
+        """Create an 8-bit sRGB color from OKHSL coordinates."""
+        converted = ColorAideColor(
+            "okhsl",
+            [hsl.hue % 360, hsl.saturation, hsl.lightness],
+            1.0 if hsl.alpha is None else hsl.alpha / 255,
+        ).convert("srgb")
+        red, green, blue = converted.coords()[:3]
+        return cls(
+            _to_byte(red),
+            _to_byte(green),
+            _to_byte(blue),
+            alpha=hsl.alpha,
+        )
+
+    def with_okhsl(
+        self,
+        *,
+        hue: float | None = None,
+        saturation: float | None = None,
+        lightness: float | None = None,
+    ) -> Color:
+        """Return a copy with selected OKHSL axes replaced.
+
+        Saturation and lightness are clamped to ``[0, 1]``; hue wraps.
+        """
+        current = self.to_okhsl()
+        return Color.from_okhsl(
+            OkHSL(
+                hue=current.hue if hue is None else hue % 360,
+                saturation=(
+                    current.saturation if saturation is None else _clamp01(saturation)
+                ),
+                lightness=(
+                    current.lightness if lightness is None else _clamp01(lightness)
+                ),
+                alpha=current.alpha,
+            )
+        )
+
+    def with_hue(self, hue: float) -> Color:
+        """Return a copy with a different OKHSL hue angle."""
+        return self.with_okhsl(hue=hue)
+
+    def rotate_hue(self, degrees: float) -> Color:
+        """Rotate the OKHSL hue by *degrees*."""
+        return self.with_okhsl(hue=self.to_okhsl().hue + degrees)
+
+    def with_saturation(self, saturation: float) -> Color:
+        """Return a copy with a different OKHSL saturation."""
+        return self.with_okhsl(saturation=saturation)
+
+    def with_lightness(self, lightness: float) -> Color:
+        """Return a copy with a different OKHSL lightness."""
+        return self.with_okhsl(lightness=lightness)
+
+    def relative_luminance(self) -> float:
+        """WCAG relative luminance: 0 for black, 1 for white."""
+        return _to_coloraide(self).luminance()
+
+    def contrast_ratio(self, other: Color) -> float:
+        """WCAG contrast ratio between this color and *other* (1 to 21)."""
+        return _to_coloraide(self).contrast(_to_coloraide(other))
+
+
+def _to_coloraide(color: Color) -> ColorAideColor:
+    return ColorAideColor(
+        "srgb",
+        [color.red / 255, color.green / 255, color.blue / 255],
+        1.0 if color.alpha is None else color.alpha / 255,
+    )
+
+
+def _to_byte(value: float) -> int:
+    return min(255, max(0, round(value * 255)))
+
+
+def _clamp01(value: float) -> float:
+    return min(1.0, max(0.0, value))
+
+
+class OkHSL(BaseModel):
+    """An sRGB color in OKHSL, an HSL-like view of Oklab.
+
+    ``hue`` is Oklab's hue angle in degrees, ``saturation`` is a
+    gamut-normalized saturation, and ``lightness`` is OKHSL's perceptual
+    lightness (mid-gray is about 0.5).  Equal lightness values look roughly
+    equally bright regardless of hue.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    hue: float
+    saturation: float = Field(ge=0, le=1)
+    lightness: float = Field(ge=0, le=1)
+    alpha: int | None = Field(default=None, ge=0, le=255)
+
+    def to_color(self) -> Color:
+        """Convert back to an 8-bit sRGB color."""
+        return Color.from_okhsl(self)
 
 
 class ColorSet(BaseModel):
