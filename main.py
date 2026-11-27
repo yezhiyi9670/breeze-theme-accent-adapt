@@ -1,4 +1,4 @@
-from lib import dump_color_scheme, load_color_scheme
+from lib import dump_color_scheme, load_color_scheme, save_color_scheme_visualization
 
 
 def main() -> None:
@@ -12,6 +12,8 @@ def main() -> None:
 
     with open('test.colors', 'w', encoding='utf-8') as output:
         dump_color_scheme(scheme, output)
+    with open('test.png', 'wb') as output:
+        save_color_scheme_visualization(scheme, output)
 
 
 if __name__ == '__main__':

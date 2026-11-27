@@ -11,7 +11,7 @@ from __future__ import annotations
 import configparser
 import re
 from collections.abc import Mapping
-from typing import Any, TextIO, TypeVar
+from typing import Any, BinaryIO, TextIO, TypeVar
 
 from pydantic import (
     BaseModel,
@@ -332,3 +332,6 @@ def dump_color_scheme(scheme: KDEColorScheme, output: TextIO) -> None:
         output.write(f"[{name}]\n")
         for key, value in values.items():
             output.write(f"{key}={_format_value(value)}\n")
+
+def save_color_scheme_visualization(scheme: KDEColorScheme, output: BinaryIO) -> None:
+    raise NotImplementedError('TODO')
