@@ -1,0 +1,3 @@
+# Runtime dependencies for lib.py.  Python >= 3.10 is required.
+# Versions are pinned so that the representation and output stay reproducible.
+pydantic==2.14.4

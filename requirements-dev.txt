@@ -1,0 +1,5 @@
+# Development dependencies: type checking and the test suite.
+-r requirements.txt
+
+mypy==2.4.1
+pytest==9.2.0
