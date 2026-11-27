@@ -1,9 +1,17 @@
-from io import StringIO
+from io import BytesIO, StringIO
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
-from lib import Color, KDEColorScheme, dump_color_scheme, load_color_scheme
+from lib import (
+    Color,
+    KDEColorScheme,
+    dump_color_scheme,
+    load_color_scheme,
+    render_color_scheme,
+    save_color_scheme_visualization,
+)
 
 INPUT_DIR = Path(__file__).resolve().parent.parent / "input"
 
@@ -74,3 +82,36 @@ def test_name_translations_support_item_deletion() -> None:
     del scheme.general.name_translations["zh_CN"]
 
     assert "zh_CN" not in scheme.general.name_translations
+
+
+def test_visualization_is_a_png() -> None:
+    scheme = load("BreezeLight.colors")
+
+    output = BytesIO()
+    save_color_scheme_visualization(scheme, output)
+    output.seek(0)
+
+    with Image.open(output) as image:
+        assert image.format == "PNG"
+        assert image.width > 0
+        assert image.height > 0
+
+
+def test_visualization_covers_all_sections() -> None:
+    scheme = load("BreezeLight.colors")
+
+    image = render_color_scheme(scheme)
+
+    assert image.mode == "RGBA"
+    # Three columns of cards plus the header.
+    assert image.width > 1200
+    assert image.height > 1000
+
+
+def test_visualization_includes_unknown_color_entries() -> None:
+    scheme = load("BreezeLight.colors")
+    scheme.extra_sections["Custom"] = {"CustomColor": "12,34,56"}
+
+    image = render_color_scheme(scheme)
+
+    assert image.height > render_color_scheme(load("BreezeLight.colors")).height

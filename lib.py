@@ -1,4 +1,4 @@
-"""Read and write KDE color schemes (``.colors`` files).
+"""Read, write, and render KDE color schemes (``.colors`` files).
 
 KDE stores color schemes as KConfig INI files.  This module models the parts
 that matter when recoloring a scheme -- the ``[Colors:*]`` role sets, the
@@ -11,8 +11,11 @@ from __future__ import annotations
 import configparser
 import re
 from collections.abc import Mapping
+from functools import lru_cache
+from pathlib import Path
 from typing import Any, BinaryIO, TextIO, TypeVar
 
+from PIL import Image, ImageDraw, ImageFont
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -333,5 +336,482 @@ def dump_color_scheme(scheme: KDEColorScheme, output: TextIO) -> None:
         for key, value in values.items():
             output.write(f"{key}={_format_value(value)}\n")
 
-def save_color_scheme_visualization(scheme: KDEColorScheme, output: BinaryIO) -> None:
-    raise NotImplementedError('TODO')
+
+_PAGE_BG = (22, 22, 25, 255)
+_CARD_BG = (38, 38, 42, 255)
+_CARD_BORDER = (68, 68, 74, 255)
+_CARD_TITLE = (196, 196, 202, 255)
+_HEADER_TEXT = (238, 238, 240, 255)
+_HEADER_MUTED = (148, 148, 156, 255)
+
+_MARGIN = 40
+_CARD_COLUMNS = 3
+_CARD_WIDTH = 500
+_CARD_HEIGHT = 310
+_CARD_GAP = 20
+_CARD_RADIUS = 8
+_HEADER_HEIGHT = 118
+_CANVAS_WIDTH = (
+    _MARGIN * 2
+    + _CARD_COLUMNS * _CARD_WIDTH
+    + (_CARD_COLUMNS - 1) * _CARD_GAP
+)
+
+_SANS_FONT_PATHS = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+)
+_MONO_FONT_PATHS = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    "/usr/share/fonts/truetype/liberation2/LiberationMono-Regular.ttf",
+)
+
+_FOREGROUND_KEYS = (
+    "ForegroundNormal",
+    "ForegroundActive",
+    "ForegroundInactive",
+    "ForegroundLink",
+    "ForegroundVisited",
+    "ForegroundNegative",
+    "ForegroundNeutral",
+    "ForegroundPositive",
+)
+_DECORATION_KEYS = ("DecorationFocus", "DecorationHover")
+
+
+@lru_cache(maxsize=None)
+def _font(family: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    paths = _SANS_FONT_PATHS if family == "sans" else _MONO_FONT_PATHS
+    for path in paths:
+        if Path(path).is_file():
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default(size=size)
+
+
+def _to_snake_case(name: str) -> str:
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+
+
+def _rgba(color: Color) -> tuple[int, int, int, int]:
+    return (
+        color.red,
+        color.green,
+        color.blue,
+        255 if color.alpha is None else color.alpha,
+    )
+
+
+def _luminance(color: Color) -> float:
+    return (0.299 * color.red + 0.587 * color.green + 0.114 * color.blue) / 255
+
+
+def _auto_text(color: Color, alpha: int = 200) -> tuple[int, int, int, int]:
+    shade = 0 if _luminance(color) > 0.5 else 255
+    return (shade, shade, shade, alpha)
+
+
+def _auto_outline(color: Color, alpha: int = 90) -> tuple[int, int, int, int]:
+    shade = 255 if _luminance(color) <= 0.5 else 0
+    return (shade, shade, shade, alpha)
+
+
+def _attr_color(model: BaseModel, key: str) -> Color:
+    color = getattr(model, _to_snake_case(key))
+    assert isinstance(color, Color)
+    return color
+
+
+def _card_position(index: int) -> tuple[int, int]:
+    column = index % _CARD_COLUMNS
+    row = index // _CARD_COLUMNS
+    return (
+        _MARGIN + column * (_CARD_WIDTH + _CARD_GAP),
+        _HEADER_HEIGHT + row * (_CARD_HEIGHT + _CARD_GAP),
+    )
+
+
+def _draw_card(draw: ImageDraw.ImageDraw, x: int, y: int, section: str) -> None:
+    draw.rounded_rectangle(
+        (x, y, x + _CARD_WIDTH, y + _CARD_HEIGHT),
+        radius=_CARD_RADIUS,
+        fill=_CARD_BG,
+        outline=_CARD_BORDER,
+    )
+    draw.text(
+        (x + 14, y + 12),
+        f"[{section}]",
+        font=_font("mono", 11),
+        fill=_CARD_TITLE,
+        anchor="la",
+    )
+
+
+def _draw_color_set_card(
+    draw: ImageDraw.ImageDraw, x: int, y: int, section: str, colors: ColorSet
+) -> None:
+    _draw_card(draw, x, y, section)
+
+    left = x + 14
+    top = y + 34
+    width = _CARD_WIDTH - 28
+    alt_height = 30
+    gap = 8
+    panel_height = _CARD_HEIGHT - 34 - gap - alt_height - 14
+
+    background = colors.background_normal
+    draw.rounded_rectangle(
+        (left, top, left + width, top + panel_height),
+        radius=4,
+        fill=_rgba(background),
+    )
+    draw.text(
+        (left + 12, top + 10),
+        "BackgroundNormal",
+        font=_font("mono", 9),
+        fill=_auto_text(background, 165),
+        anchor="la",
+    )
+
+    row_height = 18
+    row_top = top + 30
+    for key in _FOREGROUND_KEYS:
+        middle = row_top + row_height // 2
+        draw.text(
+            (left + 12, middle),
+            key,
+            font=_font("mono", 10),
+            fill=_auto_text(background, 210),
+            anchor="lm",
+        )
+        draw.text(
+            (left + 152, middle),
+            "Sample text 0123",
+            font=_font("sans", 12),
+            fill=_rgba(_attr_color(colors, key)),
+            anchor="lm",
+        )
+        row_top += row_height
+
+    for key in _DECORATION_KEYS:
+        middle = row_top + row_height // 2
+        draw.text(
+            (left + 12, middle),
+            key,
+            font=_font("mono", 10),
+            fill=_auto_text(background, 210),
+            anchor="lm",
+        )
+        draw.rounded_rectangle(
+            (left + 152, middle - 2, left + 252, middle + 2),
+            radius=2,
+            fill=_rgba(_attr_color(colors, key)),
+        )
+        row_top += row_height
+
+    alternate = colors.background_alternate
+    alternate_top = top + panel_height + gap
+    draw.rounded_rectangle(
+        (left, alternate_top, left + width, alternate_top + alt_height),
+        radius=4,
+        fill=_rgba(alternate),
+    )
+    draw.text(
+        (left + 12, alternate_top + alt_height // 2),
+        "BackgroundAlternate",
+        font=_font("mono", 9),
+        fill=_auto_text(alternate, 165),
+        anchor="lm",
+    )
+    draw.text(
+        (left + 152, alternate_top + alt_height // 2),
+        "ForegroundNormal",
+        font=_font("sans", 11),
+        fill=_rgba(colors.foreground_normal),
+        anchor="lm",
+    )
+
+
+def _draw_wm_panel(
+    draw: ImageDraw.ImageDraw,
+    left: int,
+    top: int,
+    width: int,
+    height: int,
+    background_key: str,
+    foreground_key: str,
+    blend_key: str,
+    title: str,
+    background: Color,
+    foreground: Color,
+    blend: Color,
+) -> None:
+    draw.rounded_rectangle(
+        (left, top, left + width, top + height),
+        radius=4,
+        fill=_rgba(background),
+    )
+    draw.text(
+        (left + 12, top + 10),
+        background_key,
+        font=_font("mono", 9),
+        fill=_auto_text(background, 165),
+        anchor="la",
+    )
+    draw.text(
+        (left + 12, top + 42),
+        foreground_key,
+        font=_font("mono", 10),
+        fill=_auto_text(background, 210),
+        anchor="lm",
+    )
+    draw.text(
+        (left + 152, top + 42),
+        title,
+        font=_font("sans", 13),
+        fill=_rgba(foreground),
+        anchor="lm",
+    )
+    draw.text(
+        (left + 12, top + 74),
+        blend_key,
+        font=_font("mono", 10),
+        fill=_auto_text(background, 210),
+        anchor="lm",
+    )
+    draw.rounded_rectangle(
+        (left + 152, top + 68, left + 242, top + 78),
+        radius=2,
+        fill=_rgba(blend),
+        outline=_auto_outline(blend),
+        width=1,
+    )
+
+
+def _draw_wm_card(
+    draw: ImageDraw.ImageDraw, x: int, y: int, wm: WindowManagerColors
+) -> None:
+    _draw_card(draw, x, y, "WM")
+    left = x + 14
+    top = y + 34
+    width = _CARD_WIDTH - 28
+    panel_height = 126
+
+    _draw_wm_panel(
+        draw,
+        left,
+        top,
+        width,
+        panel_height,
+        "activeBackground",
+        "activeForeground",
+        "activeBlend",
+        "Active window",
+        wm.active_background,
+        wm.active_foreground,
+        wm.active_blend,
+    )
+    _draw_wm_panel(
+        draw,
+        left,
+        top + panel_height + 10,
+        width,
+        panel_height,
+        "inactiveBackground",
+        "inactiveForeground",
+        "inactiveBlend",
+        "Inactive window",
+        wm.inactive_background,
+        wm.inactive_foreground,
+        wm.inactive_blend,
+    )
+
+
+def _draw_swatch_card(
+    draw: ImageDraw.ImageDraw,
+    x: int,
+    y: int,
+    section: str,
+    key: str,
+    color: Color,
+) -> None:
+    _draw_card(draw, x, y, section)
+    left = x + 14
+    top = y + 34
+    width = _CARD_WIDTH - 28
+    height = _CARD_HEIGHT - 34 - 14
+    draw.rounded_rectangle(
+        (left, top, left + width, top + height),
+        radius=4,
+        fill=_rgba(color),
+    )
+    draw.text(
+        (left + 12, top + 10),
+        key,
+        font=_font("mono", 9),
+        fill=_auto_text(color, 165),
+        anchor="la",
+    )
+
+
+def _try_color(value: object) -> Color | None:
+    if isinstance(value, Color):
+        return value
+    if isinstance(value, str):
+        try:
+            return Color.parse(value)
+        except ValueError:
+            return None
+    return None
+
+
+def _extra_colors(scheme: KDEColorScheme) -> list[tuple[str, str, Color]]:
+    """Color-like entries we do not model explicitly, so nothing is missed."""
+    entries: list[tuple[str, str, Color]] = []
+
+    def add_from(model: BaseModel, section: str) -> None:
+        for key, value in (model.model_extra or {}).items():
+            color = _try_color(value)
+            if color is not None:
+                entries.append((section, key, color))
+
+    for section, color_set in scheme.color_sets.items():
+        add_from(color_set, section)
+    for section, effect in scheme.effects.items():
+        add_from(effect, section)
+    if scheme.wm is not None:
+        add_from(scheme.wm, "WM")
+    add_from(scheme.general, "General")
+    if scheme.kde is not None:
+        add_from(scheme.kde, "KDE")
+    for section, values in scheme.extra_sections.items():
+        for key, value in values.items():
+            color = _try_color(value)
+            if color is not None:
+                entries.append((section, key, color))
+    return entries
+
+
+def _draw_header(draw: ImageDraw.ImageDraw, scheme: KDEColorScheme) -> None:
+    name = scheme.general.name or scheme.general.color_scheme or "KDE color scheme"
+    draw.text(
+        (_MARGIN, 28),
+        name,
+        font=_font("sans", 25),
+        fill=_HEADER_TEXT,
+        anchor="la",
+    )
+
+    subtitle = "KDE color scheme preview"
+    if scheme.general.color_scheme:
+        subtitle = f"ColorScheme={scheme.general.color_scheme}  ·  {subtitle}"
+    draw.text(
+        (_MARGIN, 64),
+        subtitle,
+        font=_font("mono", 10),
+        fill=_HEADER_MUTED,
+        anchor="la",
+    )
+    draw.text(
+        (_MARGIN, 84),
+        "Labels are the exact keys in the .colors file; color samples use the matching value.",
+        font=_font("sans", 10),
+        fill=_HEADER_MUTED,
+        anchor="la",
+    )
+
+    counts = f"{len(scheme.color_sets)} color sets  ·  {len(scheme.effects)} effects"
+    if scheme.wm is not None:
+        counts += "  ·  WM"
+    draw.text(
+        (_CANVAS_WIDTH - _MARGIN, 64),
+        counts,
+        font=_font("mono", 10),
+        fill=_HEADER_MUTED,
+        anchor="ra",
+    )
+    draw.line(
+        (_MARGIN, _HEADER_HEIGHT - 10, _CANVAS_WIDTH - _MARGIN, _HEADER_HEIGHT - 10),
+        fill=_CARD_BORDER,
+        width=1,
+    )
+
+
+def render_color_scheme(scheme: KDEColorScheme) -> Image.Image:
+    """Render *scheme* to an RGBA image for visual inspection."""
+
+    extras = _extra_colors(scheme)
+    card_count = (
+        len(scheme.color_sets)
+        + (1 if scheme.wm is not None else 0)
+        + len(scheme.effects)
+        + (1 if scheme.general.accent_color is not None else 0)
+    )
+    rows = (card_count + _CARD_COLUMNS - 1) // _CARD_COLUMNS
+    grid_height = rows * _CARD_HEIGHT + max(0, rows - 1) * _CARD_GAP
+    extras_height = 48 + len(extras) * 30 if extras else 0
+    height = _HEADER_HEIGHT + grid_height + extras_height + _MARGIN
+
+    image = Image.new("RGBA", (_CANVAS_WIDTH, height), _PAGE_BG)
+    draw = ImageDraw.Draw(image, "RGBA")
+    _draw_header(draw, scheme)
+
+    card_index = 0
+    for section, colors in scheme.color_sets.items():
+        _draw_color_set_card(draw, *_card_position(card_index), section, colors)
+        card_index += 1
+    if scheme.wm is not None:
+        _draw_wm_card(draw, *_card_position(card_index), scheme.wm)
+        card_index += 1
+    for section, effect in scheme.effects.items():
+        _draw_swatch_card(
+            draw,
+            *_card_position(card_index),
+            section,
+            "Color",
+            effect.color,
+        )
+        card_index += 1
+    if scheme.general.accent_color is not None:
+        _draw_swatch_card(
+            draw,
+            *_card_position(card_index),
+            "General",
+            "AccentColor",
+            scheme.general.accent_color,
+        )
+        card_index += 1
+
+    if extras:
+        extra_top = _HEADER_HEIGHT + grid_height + 20
+        draw.text(
+            (_MARGIN, extra_top),
+            "Other color entries",
+            font=_font("mono", 11),
+            fill=_CARD_TITLE,
+            anchor="la",
+        )
+        extra_top += 28
+        for section, key, color in extras:
+            draw.rounded_rectangle(
+                (_MARGIN, extra_top, _CANVAS_WIDTH - _MARGIN, extra_top + 26),
+                radius=4,
+                fill=_rgba(color),
+            )
+            draw.text(
+                (_MARGIN + 12, extra_top + 13),
+                f"[{section}] {key}",
+                font=_font("mono", 9),
+                fill=_auto_text(color, 210),
+                anchor="lm",
+            )
+            extra_top += 30
+
+    return image
+
+
+def save_color_scheme_visualization(
+    scheme: KDEColorScheme, output: BinaryIO
+) -> None:
+    """Write a PNG visualization of *scheme* to the binary stream *output*."""
+
+    render_color_scheme(scheme).convert("RGB").save(output, format="PNG")
