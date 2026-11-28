@@ -15,6 +15,7 @@ def main():
     derive_one_item('L07', 'Blush', '胭脂', Color.parse_hex('F30089'))  # SL-SSY/L0794
     derive_one_item('L30', 'Magenta', '品红', Color.parse_hex('EF00ED'))  # SL-SSY/L30A4
     derive_one_item('L70', 'Media', '媒质', Color.parse_hex('9F2DE7'))  # SL-SSY/L7093
+    derive_one_item('0', 'Cement', '水泥', Color.parse_hex('AAAAAA'))  # SL-SSY/06
 
 def derive_one_item(
     numbering: str,
