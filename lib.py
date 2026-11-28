@@ -58,6 +58,12 @@ class Color(BaseModel):
         super().__init__(red=red, green=green, blue=blue, alpha=alpha)
 
     @classmethod
+    def parse_hex(cls, value: str) -> Color:
+        assert len(value) == 6, f'Expected color hex "{value}" to be of length 6.'
+        assert set(value).issubset('0123456789abcdefABCDEF'), f'Expected color hex "{value}" to be hex.'
+        return cls.parse(f'{int(value[0:2], 16)},{int(value[2:4], 16)},{int(value[4:6], 16)}')
+
+    @classmethod
     def parse(cls, value: str) -> Color:
         """Parse a KDE color string such as ``"61,174,233"``."""
         return cls.model_validate(value)
@@ -156,6 +162,10 @@ class Color(BaseModel):
     def with_saturation(self, saturation: float) -> Color:
         """Return a copy with a different OKHSL saturation."""
         return self.with_okhsl(saturation=saturation)
+
+    def mult_saturation(self, saturation: float) -> Color:
+        """Return a copy with a different OKHSL relative saturation."""
+        return self.with_okhsl(saturation=saturation*self.to_okhsl().saturation)
 
     def with_lightness(self, lightness: float) -> Color:
         """Return a copy with a different OKHSL lightness."""
