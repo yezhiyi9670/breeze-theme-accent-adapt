@@ -28,6 +28,7 @@ def derive_one_item(
         light = load_color_scheme(source)
     with open('input/BreezeDark.colors', 'r', encoding='utf-8') as source:
         dark = load_color_scheme(source)
+    header = open('input/header.txt', 'r', encoding='utf-8').read()
 
     param_probe(light.color_sets['Colors:Selection'].background_normal, {
         'text_normal': light.color_sets['Colors:View'].foreground_normal,
@@ -194,6 +195,7 @@ def derive_one_item(
     light.general.name_translations.clear()
     light.general.name_translations['zh_CN'] = f'Breeze SSY/{numbering} {name} 微风{zh_name}浅色'
     with open('output/' + light.general.color_scheme + '.colors', 'w', encoding='utf-8') as output:
+        output.write(header)
         dump_color_scheme(light, output)
     with open('output/' + light.general.color_scheme + '.png', 'wb') as output:
         save_color_scheme_visualization(light, output)
@@ -204,6 +206,7 @@ def derive_one_item(
     dark.general.name_translations.clear()
     dark.general.name_translations['zh_CN'] = f'Breeze SSY/{numbering} {name} 微风{zh_name}深色'
     with open('output/' + dark.general.color_scheme + '.colors', 'w', encoding='utf-8') as output:
+        output.write(header)
         dump_color_scheme(dark, output)
     with open('output/' + dark.general.color_scheme + '.png', 'wb') as output:
         save_color_scheme_visualization(dark, output)
