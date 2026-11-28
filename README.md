@@ -12,6 +12,10 @@ Mainly there because the Plasma's built-in custom accent color feature does not 
 
 👉 [Files and visualization of adapted color schemes](./output/)
 
+![screenshot 1](./screenshots/1.png)
+![screenshot 2](./screenshots/2.png)
+![screenshot 3](./screenshots/3.png)
+
 ## What the adaptation does
 
 - Creates derived versions of the Plasma's Breeze color schemes that use other accent colors rather than the default light blue.
