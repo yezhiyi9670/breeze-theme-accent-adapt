@@ -54,11 +54,11 @@ def derive_one_item(
 
     selection_polarity_l = 1
     selection_background_l = accent.with_lightness(0.65)
-    selection_background_d = accent.with_lightness(0.50)
+    selection_background_d = accent.with_lightness(0.55)
     focus_decoration_l = accent.with_lightness(0.65)
-    focus_decoration_d = accent.with_lightness(0.50)
+    focus_decoration_d = accent.with_lightness(0.55)
     hover_decoration_l = accent.with_lightness(0.65)
-    hover_decoration_d = accent.with_lightness(0.50)
+    hover_decoration_d = accent.with_lightness(0.55)
     bg_alt_l = accent.mult_saturation(0.933).with_lightness(0.824)
     bg_alt_d = accent.mult_saturation(0.806).with_lightness(0.346)
     
