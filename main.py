@@ -4,11 +4,11 @@ import math
 
 def main():
     derive_one_item('465', 'Crystal', '晶蓝', Color.parse_hex('565BE1'))  # SL-SSY/46593
-    derive_one_item('480', 'Sky', '晴空', Color.parse_hex('009FEA'))  # SL-SSY/48085
+    derive_one_item('486', 'Sky', '青空', Color.parse_hex('00C5F9'))  # SL-SSY/48696
     derive_one_item('493', 'Spark', '电光', Color.parse_hex('00C0B4'))  # SL-SSY/493B5
     derive_one_item('500', 'Sprout', '青芽', Color.parse_hex('00DE91'))  # SL-SSY/500B6
     derive_one_item('560', 'Grass', '绿草', Color.parse_hex('74BD00'))  # SL-SSY/560B6
-    derive_one_item('570', 'Fluorescence', '荧光', Color.parse_hex('C0C400'))  # SL-SSY/570C7
+    derive_one_item('570', 'Venom', '毒液', Color.parse_hex('C0C400'))  # SL-SSY/570C7
     derive_one_item('577', 'Sunshine', '暖阳', Color.parse_hex('D2A400'))  # SL-SSY/577C6
     derive_one_item('585', 'Autumn', '金秋', Color.parse_hex('CF8425'))  # SL-SSY/585B6
     derive_one_item('595', 'Maple', '枫叶', Color.parse_hex('EF6F30'))  # SL-SSY/595A5
@@ -53,12 +53,19 @@ def derive_one_item(
         'bg_obsidian': dark.color_sets['Colors:View'].background_normal,
     })
 
-    selection_background_l = accent.mult_saturation(0.900).with_lightness(0.720)
-    selection_background_d = accent.with_lightness(0.5)
-    focus_decoration_l = accent.with_lightness(0.65)
-    focus_decoration_d = accent.with_lightness(0.5)
-    hover_decoration_l = accent.with_lightness(0.65)
-    hover_decoration_d = accent.with_lightness(0.5)
+    # selection_background_l = accent.with_lightness(0.720)
+    # selection_background_d = accent.with_lightness(0.5)
+    # focus_decoration_l = accent.with_lightness(0.65)
+    # focus_decoration_d = accent.with_lightness(0.5)
+    # hover_decoration_l = accent.with_lightness(0.65)
+    # hover_decoration_d = accent.with_lightness(0.5)
+    selection_polarity_l = 1
+    selection_background_l = accent.with_lightness(0.60)
+    selection_background_d = accent.with_lightness(0.60)
+    focus_decoration_l = accent.with_lightness(0.60)
+    focus_decoration_d = accent.with_lightness(0.60)
+    hover_decoration_l = accent.with_lightness(0.60)
+    hover_decoration_d = accent.with_lightness(0.60)
     bg_alt_l = accent.mult_saturation(0.933).with_lightness(0.824)
     bg_alt_d = accent.mult_saturation(0.806).with_lightness(0.346)
     
@@ -154,6 +161,8 @@ def derive_one_item(
             diff = 0.45
             if c is light:
                 polarity = 1 if key in ['Colors:Complementary'] else -1
+                if key == 'Colors:Selection':
+                    polarity = selection_polarity_l
             else:
                 polarity = 1
             value.foreground_normal = value.foreground_normal.ensure_lightness_diff_with(
