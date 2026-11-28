@@ -8,7 +8,6 @@ def main():
     derive_one_item('493', 'Spark', '电光', Color.parse_hex('00C0B4'))  # SL-SSY/493B5
     derive_one_item('500', 'Sprout', '青芽', Color.parse_hex('00DE91'))  # SL-SSY/500B6
     derive_one_item('560', 'Grass', '绿草', Color.parse_hex('74BD00'))  # SL-SSY/560B6
-    derive_one_item('570', 'Venom', '毒液', Color.parse_hex('C0C400'))  # SL-SSY/570C7
     derive_one_item('577', 'Sunshine', '暖阳', Color.parse_hex('D2A400'))  # SL-SSY/577C6
     derive_one_item('585', 'Autumn', '金秋', Color.parse_hex('CF8425'))  # SL-SSY/585B6
     derive_one_item('595', 'Maple', '枫叶', Color.parse_hex('EF6F30'))  # SL-SSY/595A5
