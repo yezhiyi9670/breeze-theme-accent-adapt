@@ -14,7 +14,7 @@ import re
 from collections.abc import Mapping
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, BinaryIO, TextIO, TypeVar
+from typing import Any, BinaryIO, Literal, TextIO, TypeVar, Union
 
 from coloraide import Color as ColorAideColor
 from coloraide.spaces.okhsl import Okhsl
@@ -179,6 +179,29 @@ class Color(BaseModel):
         """WCAG contrast ratio between this color and *other* (1 to 21)."""
         return _to_coloraide(self).contrast(_to_coloraide(other))
 
+    def ensure_lightness_diff_with(
+        self, other: Color,
+        polarity: Union[int, Literal['perserve'], Literal['slack']], diff: float
+    ) -> Color:
+        my_l = self.to_okhsl().lightness
+        other_l = other.to_okhsl().lightness
+        if polarity == 'perserve' or polarity == 0:
+            if my_l > other_l:
+                polarity = 1
+            elif my_l < other_l:
+                polarity = -1
+            else:
+                polarity = 'slack'
+        if polarity == 'slack':
+            if my_l > 0.5:
+                polarity = -1
+            else:
+                polarity = 1
+        if polarity > 0:
+            my_l = min(1.0, max(my_l, other_l + diff))
+        else:
+            my_l = max(0.0, min(my_l, other_l - diff))
+        return self.with_lightness(my_l)
 
 def _to_coloraide(color: Color) -> ColorAideColor:
     return ColorAideColor(
