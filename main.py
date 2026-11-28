@@ -2,7 +2,29 @@ from lib import Color, dump_color_scheme, load_color_scheme, save_color_scheme_v
 import sys
 import math
 
-def main() -> None:
+def main():
+    derive_one_item('465', 'Crystal', '晶蓝', Color.parse_hex('565BE1'))  # SL-SSY/46593
+    derive_one_item('480', 'Sky', '晴空', Color.parse_hex('009FEA'))  # SL-SSY/48085
+    derive_one_item('493', 'Spark', '电光', Color.parse_hex('00C0B4'))  # SL-SSY/493B5
+    derive_one_item('500', 'Sprout', '青芽', Color.parse_hex('00DE91'))  # SL-SSY/500B6
+    derive_one_item('560', 'Grass', '绿草', Color.parse_hex('74BD00'))  # SL-SSY/560B6
+    derive_one_item('570', 'Fluorescence', '荧光', Color.parse_hex('C0C400'))  # SL-SSY/570C7
+    derive_one_item('577', 'Sunshine', '暖阳', Color.parse_hex('D2A400'))  # SL-SSY/577C6
+    derive_one_item('585', 'Autumn', '金秋', Color.parse_hex('CF8425'))  # SL-SSY/585B6
+    derive_one_item('595', 'Maple', '枫叶', Color.parse_hex('EF6F30'))  # SL-SSY/595A5
+    derive_one_item('620', 'Petal', '落红', Color.parse_hex('F60635'))  # SL-SSY/620A4
+    derive_one_item('L07', 'Blush', '胭脂', Color.parse_hex('F30089'))  # SL-SSY/L0794
+    derive_one_item('L30', 'Magenta', '品红', Color.parse_hex('EF00ED'))  # SL-SSY/L30A4
+    derive_one_item('L70', 'Media', '媒质', Color.parse_hex('9F2DE7'))  # SL-SSY/L7093
+
+def derive_one_item(
+    numbering: str,
+    name: str,
+    zh_name: str,
+    accent: Color
+):
+    accent = accent.mult_saturation(0.8)
+
     with open('input/BreezeLight.colors', 'r', encoding='utf-8') as source:
         light = load_color_scheme(source)
     with open('input/BreezeDark.colors', 'r', encoding='utf-8') as source:
@@ -31,14 +53,12 @@ def main() -> None:
         'bg_obsidian': dark.color_sets['Colors:View'].background_normal,
     })
 
-    accent = Color.parse_hex('CF8425')
-    
-    selection_background_l = accent.with_lightness(0.55)
-    selection_background_d = accent.with_lightness(0.45)
-    focus_decoration_l = accent.with_lightness(0.6)
-    focus_decoration_d = accent.with_lightness(0.4)
+    selection_background_l = accent.mult_saturation(0.900).with_lightness(0.720)
+    selection_background_d = accent.with_lightness(0.5)
+    focus_decoration_l = accent.with_lightness(0.65)
+    focus_decoration_d = accent.with_lightness(0.5)
     hover_decoration_l = accent.with_lightness(0.65)
-    hover_decoration_d = accent.with_lightness(0.35)
+    hover_decoration_d = accent.with_lightness(0.5)
     bg_alt_l = accent.mult_saturation(0.933).with_lightness(0.824)
     bg_alt_d = accent.mult_saturation(0.806).with_lightness(0.346)
     
@@ -128,12 +148,12 @@ def main() -> None:
         c.color_sets['Colors:Complementary'].foreground_inactive = text_inactive_d
 
     # Contrast assurance
-    diff = 0.45
     for c in (light, dark):
         for key, value in c.color_sets.items():
             polarity = 0
+            diff = 0.45
             if c is light:
-                polarity = 1 if key in ['Colors:Complementary', 'Colors:Selection'] else -1
+                polarity = 1 if key in ['Colors:Complementary'] else -1
             else:
                 polarity = 1
             value.foreground_normal = value.foreground_normal.ensure_lightness_diff_with(
@@ -166,21 +186,21 @@ def main() -> None:
     dark.color_sets['Colors:Complementary'].background_normal = bg_slate_d
     dark.color_sets['Colors:Complementary'].background_alternate = bg_alt_d
 
-    light.general.color_scheme = 'BreezeExampleLight'
+    light.general.color_scheme = f'BreezeAdapt_{numbering}{name}_Light'
     light.general.accent_color = accent
-    light.general.name = 'Breeze Example Light'
+    light.general.name = f'Breeze SSY/{numbering} {name} Light'
     light.general.name_translations.clear()
-    light.general.name_translations['zh_CN'] = 'Breeze Example 微风示例浅色'
+    light.general.name_translations['zh_CN'] = f'Breeze SSY/{numbering} {name} 微风{zh_name}浅色'
     with open('output/' + light.general.color_scheme + '.colors', 'w', encoding='utf-8') as output:
         dump_color_scheme(light, output)
     with open('output/' + light.general.color_scheme + '.png', 'wb') as output:
         save_color_scheme_visualization(light, output)
 
-    dark.general.color_scheme = 'BreezeExampleDark'
+    dark.general.color_scheme = f'BreezeAdapt_{numbering}{name}_Dark'
     dark.general.accent_color = accent
-    dark.general.name = 'Breeze Example Dark'
+    dark.general.name = f'Breeze SSY/{numbering} {name} Dark'
     dark.general.name_translations.clear()
-    dark.general.name_translations['zh_CN'] = 'Breeze Example 微风示例深色'
+    dark.general.name_translations['zh_CN'] = f'Breeze SSY/{numbering} {name} 微风{zh_name}深色'
     with open('output/' + dark.general.color_scheme + '.colors', 'w', encoding='utf-8') as output:
         dump_color_scheme(dark, output)
     with open('output/' + dark.general.color_scheme + '.png', 'wb') as output:
