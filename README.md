@@ -1,6 +1,6 @@
 # theme-accent-adapt
 
-A script that modifies KDE Plasms's Breeze color scheme (taken from Plasma 6.7.5) to use different accent colors while maintaining reasonable perceptual lightness and foreground-background contrast.
+A script that modifies KDE Plasma's Breeze color scheme (taken from Plasma 6.7.5) to use different accent colors while maintaining reasonable perceptual lightness and foreground-background contrast.
 
 Mainly there because the Plasma's built-in custom accent color feature does not please me a lot:
 
