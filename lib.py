@@ -469,12 +469,12 @@ def dump_color_scheme(scheme: KDEColorScheme, output: TextIO) -> None:
             output.write(f"{key}={_format_value(value)}\n")
 
 
-_PAGE_BG = (22, 22, 25, 255)
-_CARD_BG = (38, 38, 42, 255)
-_CARD_BORDER = (68, 68, 74, 255)
-_CARD_TITLE = (196, 196, 202, 255)
-_HEADER_TEXT = (238, 238, 240, 255)
-_HEADER_MUTED = (148, 148, 156, 255)
+_PAGE_BG = (22, 22, 22, 255)
+_CARD_BG = (38, 38, 38, 255)
+_CARD_BORDER = (68, 68, 68, 255)
+_CARD_TITLE = (196, 196, 196, 255)
+_HEADER_TEXT = (238, 238, 238, 255)
+_HEADER_MUTED = (148, 148, 148, 255)
 
 _MARGIN = 40
 _CARD_COLUMNS = 3
