@@ -2,20 +2,37 @@ from lib import Color, dump_color_scheme, load_color_scheme, save_color_scheme_v
 import sys
 import math
 
+BASE_SATURATION = 0.73
+
 def main():
-    derive_one_item('465', 'Crystal', '晶蓝', Color.parse_hex('565BE1'))  # SL-SSY/46593
-    derive_one_item('486', 'Sky', '青空', Color.parse_hex('00C5F9'))  # SL-SSY/48696
-    derive_one_item('493', 'Spark', '电光', Color.parse_hex('00C0B4'))  # SL-SSY/493B5
-    derive_one_item('500', 'Sprout', '青芽', Color.parse_hex('00DE91'))  # SL-SSY/500B6
-    derive_one_item('560', 'Grass', '绿草', Color.parse_hex('74BD00'))  # SL-SSY/560B6
-    derive_one_item('577', 'Sunshine', '暖阳', Color.parse_hex('D2A400'))  # SL-SSY/577C6
-    derive_one_item('585', 'Autumn', '金秋', Color.parse_hex('CF8425'))  # SL-SSY/585B6
-    derive_one_item('595', 'Maple', '枫叶', Color.parse_hex('EF6F30'))  # SL-SSY/595A5
-    derive_one_item('620', 'Petal', '落红', Color.parse_hex('F60635'))  # SL-SSY/620A4
-    derive_one_item('L07', 'Blush', '胭脂', Color.parse_hex('F30089'))  # SL-SSY/L0794
-    derive_one_item('L30', 'Magenta', '品红', Color.parse_hex('EF00ED'))  # SL-SSY/L30A4
-    derive_one_item('L70', 'Media', '媒质', Color.parse_hex('9F2DE7'))  # SL-SSY/L7093
-    derive_one_item('0', 'Cement', '水泥', Color.parse_hex('AAAAAA'))  # SL-SSY/06
+    derive_one_item('0', 'Cement', '水泥', Color.parse_hex('000000'))  # SL-SSY/0MsRGB
+    derive_one_item('400', 'Violet', '紫罗兰', Color.parse_hex('7700FF'))  # SL-SSY/400MsRGB
+    derive_one_item('465', 'Crystal', '晶蓝', Color.parse_hex('0000FF'))  # SL-SSY/465MsRGB
+    derive_one_item('480', 'Sky', '晴空', Color.parse_hex('008AFF'))  # SL-SSY/480sRGB
+    derive_one_item('486', 'Clouds', '青云', Color.parse_hex('00BDFF'))  # SL-SSY/486MsRGB
+    derive_one_item('490', 'Diamond', '钻石', Color.parse_hex('00ECFF'))  # SL-SSY/490MsRGB
+    derive_one_item('493', 'Mint', '薄荷', Color.parse_hex('00FFEE'))  # SL-SSY/493MsRGB
+    derive_one_item('496', 'Pond', '小塘', Color.parse_hex('00FFCD'))  # SL-SSY/496MsRGB
+    derive_one_item('500', 'Sprout', '青芽', Color.parse_hex('00FFA3'))  # SL-SSY/500MsRGB
+    derive_one_item('550', 'Grass', '绿草', Color.parse_hex('00FF00'))  # SL-SSY/550MsRGB
+    derive_one_item('560', 'Forest', '林荫', Color.parse_hex('97FF00'))  # SL-SSY/560MsRGB
+    derive_one_item('565', 'Jasmine', '茉莉', Color.parse_hex('CBFF00'))  # SL-SSY/565MsRGB
+    derive_one_item('570', 'Firefly', '萤火', Color.parse_hex('FAFF00'))  # SL-SSY/570MsRGB
+    derive_one_item('573', 'Sunshine', '暖阳', Color.parse_hex('FFE800'))  # SL-SSY/573MsRGB
+    derive_one_item('577', 'Amber', '琥珀', Color.parse_hex('FFC900'))  # SL-SSY/577MsRGB
+    derive_one_item('580', 'Orange', '甜橙', Color.parse_hex('FFB500'))  # SL-SSY/580MsRGB
+    derive_one_item('585', 'Autumn', '金秋', Color.parse_hex('FF9900'))  # SL-SSY/585MsRGB
+    derive_one_item('590', 'Persimmon', '柿红', Color.parse_hex('FF7D00'))  # SL-SSY/590MsRGB
+    derive_one_item('595', 'Maple', '枫叶', Color.parse_hex('FF6600'))  # SL-SSY/595MsRGB
+    derive_one_item('600', 'Fire', '烈火', Color.parse_hex('FF4B00'))  # SL-SSY/600MsRGB
+    derive_one_item('620', 'Rose', '玫瑰', Color.parse_hex('FF0000'))  # SL-SSY/620MsRGB
+    derive_one_item('L03', 'Blush', '胭脂', Color.parse_hex('FF0054'))  # SL-SSY/L03MsRGB
+    derive_one_item('L07', 'Peach', '蜜桃', Color.parse_hex('FF007E'))  # SL-SSY/L07MsRGB
+    derive_one_item('L12', 'Coral', '珊瑚', Color.parse_hex('FF00A2'))  # SL-SSY/L12MsRGB
+    derive_one_item('L20', 'Cherry', '樱花', Color.parse_hex('FF00CE'))  # SL-SSY/L20MsRGB
+    derive_one_item('L30', 'Lilac', '丁香', Color.parse_hex('FF00FD'))  # SL-SSY/L30MsRGB
+    derive_one_item('L45', 'Peony', '牡丹', Color.parse_hex('CF00FF'))  # SL-SSY/L45MsRGB
+    derive_one_item('L70', 'Media', '媒质', Color.parse_hex('9E00FF'))  # SL-SSY/L70MsRGB
 
 def derive_one_item(
     numbering: str,
@@ -23,7 +40,7 @@ def derive_one_item(
     zh_name: str,
     accent: Color
 ):
-    accent = accent.mult_saturation(0.8)
+    accent = accent.mult_saturation(BASE_SATURATION)
 
     with open('input/BreezeLight.colors', 'r', encoding='utf-8') as source:
         light = load_color_scheme(source)

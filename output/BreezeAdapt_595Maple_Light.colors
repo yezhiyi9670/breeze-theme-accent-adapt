@@ -29,12 +29,12 @@ IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate=244,192,170
+BackgroundAlternate=245,192,170
 BackgroundNormal=252,252,252
-DecorationFocus=227,128,84
-DecorationHover=227,128,84
-ForegroundActive=144,70,35
-ForegroundInactive=135,120,114
+DecorationFocus=228,127,83
+DecorationHover=228,127,83
+ForegroundActive=145,69,34
+ForegroundInactive=135,119,114
 ForegroundLink=41,128,185
 ForegroundNegative=218,68,83
 ForegroundNeutral=201,94,0
@@ -45,10 +45,10 @@ ForegroundVisited=155,89,182
 [Colors:Complementary]
 BackgroundAlternate=32,29,28
 BackgroundNormal=49,44,42
-DecorationFocus=197,101,58
-DecorationHover=197,101,58
-ForegroundActive=230,133,91
-ForegroundInactive=175,166,161
+DecorationFocus=198,100,57
+DecorationHover=198,100,57
+ForegroundActive=231,133,91
+ForegroundInactive=175,166,162
 ForegroundLink=54,163,250
 ForegroundNegative=241,109,116
 ForegroundNeutral=246,116,0
@@ -58,12 +58,12 @@ ForegroundVisited=189,130,214
 
 [Colors:Header]
 BackgroundAlternate=241,240,239
-BackgroundNormal=225,223,222
-DecorationFocus=227,128,84
-DecorationHover=227,128,84
-ForegroundActive=144,70,35
-ForegroundInactive=114,100,95
-ForegroundLink=32,110,160
+BackgroundNormal=226,223,222
+DecorationFocus=228,127,83
+DecorationHover=228,127,83
+ForegroundActive=145,69,34
+ForegroundInactive=115,100,96
+ForegroundLink=32,110,161
 ForegroundNegative=180,47,63
 ForegroundNeutral=163,75,0
 ForegroundNormal=40,37,36
@@ -71,12 +71,12 @@ ForegroundPositive=27,123,67
 ForegroundVisited=135,73,160
 
 [Colors:Header][Inactive]
-BackgroundAlternate=231,228,227
+BackgroundAlternate=230,228,227
 BackgroundNormal=241,240,239
-DecorationFocus=227,128,84
-DecorationHover=227,128,84
-ForegroundActive=144,70,35
-ForegroundInactive=130,115,109
+DecorationFocus=228,127,83
+DecorationHover=228,127,83
+ForegroundActive=145,69,34
+ForegroundInactive=130,115,110
 ForegroundLink=40,125,182
 ForegroundNegative=203,58,74
 ForegroundNeutral=185,86,0
@@ -85,10 +85,10 @@ ForegroundPositive=32,141,77
 ForegroundVisited=152,86,179
 
 [Colors:Selection]
-BackgroundAlternate=244,192,170
-BackgroundNormal=227,128,84
-DecorationFocus=227,128,84
-DecorationHover=227,128,84
+BackgroundAlternate=245,192,170
+BackgroundNormal=228,127,83
+DecorationFocus=228,127,83
+DecorationHover=228,127,83
 ForegroundActive=255,255,255
 ForegroundInactive=255,255,255
 ForegroundLink=255,255,255
@@ -101,10 +101,10 @@ ForegroundVisited=255,255,255
 [Colors:Tooltip]
 BackgroundAlternate=241,240,239
 BackgroundNormal=247,247,247
-DecorationFocus=227,128,84
-DecorationHover=227,128,84
-ForegroundActive=144,70,35
-ForegroundInactive=135,120,114
+DecorationFocus=228,127,83
+DecorationHover=228,127,83
+ForegroundActive=145,69,34
+ForegroundInactive=135,119,114
 ForegroundLink=41,128,185
 ForegroundNegative=211,63,79
 ForegroundNeutral=195,90,0
@@ -115,10 +115,10 @@ ForegroundVisited=155,89,182
 [Colors:View]
 BackgroundAlternate=247,247,247
 BackgroundNormal=255,255,255
-DecorationFocus=227,128,84
-DecorationHover=227,128,84
-ForegroundActive=144,70,35
-ForegroundInactive=135,120,114
+DecorationFocus=228,127,83
+DecorationHover=228,127,83
+ForegroundActive=145,69,34
+ForegroundInactive=135,119,114
 ForegroundLink=41,128,185
 ForegroundNegative=218,68,83
 ForegroundNeutral=205,96,0
@@ -127,12 +127,12 @@ ForegroundPositive=35,156,86
 ForegroundVisited=155,89,182
 
 [Colors:Window]
-BackgroundAlternate=231,228,227
+BackgroundAlternate=230,228,227
 BackgroundNormal=241,240,239
-DecorationFocus=227,128,84
-DecorationHover=227,128,84
-ForegroundActive=144,70,35
-ForegroundInactive=130,115,109
+DecorationFocus=228,127,83
+DecorationHover=228,127,83
+ForegroundActive=145,69,34
+ForegroundInactive=130,115,110
 ForegroundLink=40,125,182
 ForegroundNegative=203,58,74
 ForegroundNeutral=185,86,0
@@ -144,16 +144,16 @@ ForegroundVisited=152,86,179
 ColorScheme=BreezeAdapt_595Maple_Light
 Name=Breeze SSY/595 Maple Light
 shadeSortColumn=true
-AccentColor=223,123,79
+AccentColor=227,126,82
 Name[zh_CN]=Breeze SSY/595 Maple 微风枫叶浅色
 
 [KDE]
 contrast=4
 
 [WM]
-activeBackground=231,228,227
-activeBlend=231,228,227
+activeBackground=230,228,227
+activeBlend=230,228,227
 activeForeground=40,37,36
 inactiveBackground=241,240,239
 inactiveBlend=241,240,239
-inactiveForeground=135,120,114
+inactiveForeground=135,119,114
