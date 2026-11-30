@@ -243,11 +243,14 @@ def derive_accent(
         for style in [ c['text-styles'], *c['custom-styles'].values() ]:
             for key, value in style.items():
                 color = Color.parse_hex(value['selected-text-color'])
-                value['selected-text-color'] = (
-                    color
-                    .ensure_lightness_diff_with(selection_bg, polarity, diff if color.to_okhsl().saturation >= 0.2 else 1.0)
-                    .to_hex()
-                )
+                if color.to_okhsl().saturation >= 0.2:
+                    value['selected-text-color'] = (
+                        color
+                        .ensure_lightness_diff_with(selection_bg, polarity, diff)
+                        .to_hex()
+                    )
+                else:
+                    value['selected-text-color'] = '#ffffff' if (c is sh_light) else '#fcfcfc'
 
     os.makedirs('output/color-schemes/', exist_ok=True)
 
