@@ -3,6 +3,7 @@ import os
 import sys
 import math
 import shutil
+import json
 
 BASE_SATURATION = 0.73
 
@@ -52,10 +53,19 @@ def derive_accent(
     print(f'============ SSY/{numbering} {name} {zh_name} ============')
 
     with open('input/color-schemes/BreezeLight.colors', 'r', encoding='utf-8') as source:
-        light = load_color_scheme(source)
+        cs_light = load_color_scheme(source)
     with open('input/color-schemes/BreezeDark.colors', 'r', encoding='utf-8') as source:
-        dark = load_color_scheme(source)
-    copyright_header = open('input/color-schemes/copyright_header.txt', 'r', encoding='utf-8').read()
+        cs_dark = load_color_scheme(source)
+    cs_copyright_header = open('input/color-schemes/copyright_header.txt', 'r', encoding='utf-8').read()
+    with open('input/syntax-highlighting-themes/GitHub Light.theme', 'r', encoding='utf-8') as source:
+        sh_light = json.load(source)
+    with open('input/syntax-highlighting-themes/GitHub Dark.theme', 'r', encoding='utf-8') as source:
+        sh_dark = json.load(source)
+    sh_copyright_lines = [
+        s.strip()
+        for s in open('input/syntax-highlighting-themes/copyright_extra_lines.txt', 'r', encoding='utf-8').readlines()
+        if s.strip() != ''
+    ]
 
     # param_probe(light.color_sets['Colors:Selection'].background_normal, {
     #     'text_normal': light.color_sets['Colors:View'].foreground_normal,
@@ -109,49 +119,49 @@ def derive_accent(
     bg_bedrock_d = accent.mult_saturation(0.078).with_lightness(0.130)
     bg_obsidian_d = accent.mult_saturation(0.077).with_lightness(0.098)
 
-    light.color_sets['Colors:Selection'].background_normal = selection_background_l
-    dark.color_sets['Colors:Selection'].background_normal = selection_background_d
+    cs_light.color_sets['Colors:Selection'].background_normal = selection_background_l
+    cs_dark.color_sets['Colors:Selection'].background_normal = selection_background_d
     
-    light.color_sets['Colors:Button'].background_alternate = bg_alt_l
-    dark.color_sets['Colors:Button'].background_alternate = bg_alt_d
-    light.color_sets['Colors:Selection'].background_alternate = bg_alt_l
-    dark.color_sets['Colors:Selection'].background_alternate = bg_alt_d
+    cs_light.color_sets['Colors:Button'].background_alternate = bg_alt_l
+    cs_dark.color_sets['Colors:Button'].background_alternate = bg_alt_d
+    cs_light.color_sets['Colors:Selection'].background_alternate = bg_alt_l
+    cs_dark.color_sets['Colors:Selection'].background_alternate = bg_alt_d
     
-    light.color_sets['Colors:Header'].background_normal = bg_fog_l
-    light.color_sets['Colors:Header][Inactive'].background_alternate = bg_mist_l
-    light.color_sets['Colors:Header][Inactive'].background_normal = bg_ice_l
+    cs_light.color_sets['Colors:Header'].background_normal = bg_fog_l
+    cs_light.color_sets['Colors:Header][Inactive'].background_alternate = bg_mist_l
+    cs_light.color_sets['Colors:Header][Inactive'].background_normal = bg_ice_l
     for key in (
         'Colors:Header',
         'Colors:Tooltip'
     ):
-        light.color_sets[key].background_alternate = bg_ice_l
-    light.color_sets['Colors:Window'].background_normal = bg_ice_l
-    light.color_sets['Colors:Window'].background_alternate = bg_mist_l
-    if light.wm:
-        light.wm.active_background = light.wm.active_blend = bg_mist_l
-        light.wm.active_foreground = text_normal_l
-        light.wm.inactive_background = light.wm.inactive_blend = bg_ice_l
-        light.wm.inactive_foreground = text_inactive_l
+        cs_light.color_sets[key].background_alternate = bg_ice_l
+    cs_light.color_sets['Colors:Window'].background_normal = bg_ice_l
+    cs_light.color_sets['Colors:Window'].background_alternate = bg_mist_l
+    if cs_light.wm:
+        cs_light.wm.active_background = cs_light.wm.active_blend = bg_mist_l
+        cs_light.wm.active_foreground = text_normal_l
+        cs_light.wm.inactive_background = cs_light.wm.inactive_blend = bg_ice_l
+        cs_light.wm.inactive_foreground = text_inactive_l
     
-    dark.color_sets['Colors:Button'].background_normal = bg_stone_d
-    dark.color_sets['Colors:Header'].background_normal = bg_stone_d
-    dark.color_sets['Colors:Header][Inactive'].background_alternate = bg_stone_d
-    dark.color_sets['Colors:Tooltip'].background_normal = bg_stone_d
-    dark.color_sets['Colors:Window'].background_alternate = bg_stone_d
-    dark.color_sets['Colors:Header'].background_alternate = bg_slate_d
-    dark.color_sets['Colors:Header][Inactive'].background_normal = bg_slate_d
-    dark.color_sets['Colors:Tooltip'].background_alternate = bg_slate_d
-    dark.color_sets['Colors:Window'].background_normal = bg_slate_d
-    dark.color_sets['Colors:View'].background_alternate = bg_deepslate_d
-    dark.color_sets['Colors:View'].background_normal = bg_obsidian_d
-    if dark.wm:
-        dark.wm.active_background = bg_andesite_d
-        dark.wm.active_blend = dark.wm.active_foreground = text_normal_d
-        dark.wm.inactive_background = bg_slate_d
-        dark.wm.inactive_blend = dark.wm.inactive_foreground = text_inactive_d
+    cs_dark.color_sets['Colors:Button'].background_normal = bg_stone_d
+    cs_dark.color_sets['Colors:Header'].background_normal = bg_stone_d
+    cs_dark.color_sets['Colors:Header][Inactive'].background_alternate = bg_stone_d
+    cs_dark.color_sets['Colors:Tooltip'].background_normal = bg_stone_d
+    cs_dark.color_sets['Colors:Window'].background_alternate = bg_stone_d
+    cs_dark.color_sets['Colors:Header'].background_alternate = bg_slate_d
+    cs_dark.color_sets['Colors:Header][Inactive'].background_normal = bg_slate_d
+    cs_dark.color_sets['Colors:Tooltip'].background_alternate = bg_slate_d
+    cs_dark.color_sets['Colors:Window'].background_normal = bg_slate_d
+    cs_dark.color_sets['Colors:View'].background_alternate = bg_deepslate_d
+    cs_dark.color_sets['Colors:View'].background_normal = bg_obsidian_d
+    if cs_dark.wm:
+        cs_dark.wm.active_background = bg_andesite_d
+        cs_dark.wm.active_blend = cs_dark.wm.active_foreground = text_normal_d
+        cs_dark.wm.inactive_background = bg_slate_d
+        cs_dark.wm.inactive_blend = cs_dark.wm.inactive_foreground = text_inactive_d
 
-    for (key, value) in light.color_sets.items():
-        if key == 'Colors:Complementary':
+    for (key, value) in cs_light.color_sets.items():
+        if key == 'Colors:Complementary' or key == 'Colors:Selection':
             continue
         value.decoration_focus = focus_decoration_l
         value.decoration_hover = hover_decoration_l
@@ -159,8 +169,8 @@ def derive_accent(
         value.foreground_active = text_active_l
         value.foreground_inactive = text_inactive_l
 
-    for (key, value) in dark.color_sets.items():
-        if key == 'Colors:Complementary':
+    for (key, value) in cs_dark.color_sets.items():
+        if key == 'Colors:Complementary' or key == 'Colors:Selection':
             continue
         value.decoration_focus = focus_decoration_d
         value.decoration_hover = hover_decoration_d
@@ -168,7 +178,7 @@ def derive_accent(
         value.foreground_active = text_active_d
         value.foreground_inactive = text_inactive_d
 
-    for c in (light, dark):
+    for c in (cs_light, cs_dark):
         c.color_sets['Colors:Complementary'].decoration_focus = focus_decoration_d
         c.color_sets['Colors:Complementary'].decoration_hover = hover_decoration_d
         c.color_sets['Colors:Complementary'].foreground_normal = text_normal_d
@@ -176,11 +186,11 @@ def derive_accent(
         c.color_sets['Colors:Complementary'].foreground_inactive = text_inactive_d
 
     # Contrast assurance
-    for c in (light, dark):
+    for c in (cs_light, cs_dark):
         for key, value in c.color_sets.items():
             polarity = 0
-            diff = 0.45
-            if c is light:
+            diff = 0.30
+            if c is cs_light:
                 polarity = 1 if key in ['Colors:Complementary'] else -1
                 if key == 'Colors:Selection':
                     polarity = selection_polarity_l
@@ -211,34 +221,67 @@ def derive_accent(
                 value.background_normal, polarity, diff
             )
 
-    light.color_sets['Colors:Complementary'].background_normal = bg_diorite_d
-    light.color_sets['Colors:Complementary'].background_alternate = bg_bedrock_d
-    dark.color_sets['Colors:Complementary'].background_normal = bg_slate_d
-    dark.color_sets['Colors:Complementary'].background_alternate = bg_alt_d
+    cs_light.color_sets['Colors:Complementary'].background_normal = bg_diorite_d
+    cs_light.color_sets['Colors:Complementary'].background_alternate = bg_bedrock_d
+    cs_dark.color_sets['Colors:Complementary'].background_normal = bg_slate_d
+    cs_dark.color_sets['Colors:Complementary'].background_alternate = bg_alt_d
+
+    # Must be exact-match for KWrite to automatically auto-infer the theme
+    sh_light['editor-colors']['BackgroundColor'] = cs_light.color_sets['Colors:View'].background_normal.to_hex()
+    sh_light['editor-colors']['TextSelection'] = cs_light.color_sets['Colors:Selection'].background_normal.to_hex()
+    sh_dark['editor-colors']['BackgroundColor'] = cs_dark.color_sets['Colors:View'].background_normal.to_hex()
+    sh_dark['editor-colors']['TextSelection'] = cs_dark.color_sets['Colors:Selection'].background_normal.to_hex()
+    # Cosmetic only
+    sh_light['editor-colors']['CodeFolding'] = cs_light.color_sets['Colors:Selection'].background_alternate.to_hex()
+    sh_dark['editor-colors']['CodeFolding'] = cs_dark.color_sets['Colors:Selection'].background_alternate.to_hex()
+
+    # Selected text contrast assurance
+    for c in (sh_light, sh_dark):
+        selection_bg = Color.parse_hex(sh_light['editor-colors']['TextSelection'])
+        diff = 0.30
+        polarity = 1
+        for style in [ c['text-styles'], *c['custom-styles'].values() ]:
+            for key, value in style.items():
+                color = Color.parse_hex(value['selected-text-color'])
+                value['selected-text-color'] = (
+                    color
+                    .ensure_lightness_diff_with(selection_bg, polarity, diff if color.to_okhsl().saturation >= 0.2 else 1.0)
+                    .to_hex()
+                )
 
     os.makedirs('output/color-schemes/', exist_ok=True)
 
-    light.general.color_scheme = f'BreezeAdapt_{numbering}{name}_Light'
-    light.general.accent_color = accent
-    light.general.name = f'Breeze SSY/{numbering} {name} Light'
-    light.general.name_translations.clear()
-    light.general.name_translations['zh_CN'] = f'Breeze SSY/{numbering} {name} 微风{zh_name}浅色'
-    with open('output/color-schemes/' + light.general.color_scheme + '.colors', 'w', encoding='utf-8') as output:
-        output.write(copyright_header)
-        dump_color_scheme(light, output)
-    with open('output/color-schemes/' + light.general.color_scheme + '.png', 'wb') as output:
-        save_color_scheme_visualization(light, output)
+    cs_light.general.color_scheme = f'BreezeAdapt_{numbering}{name}_Light'
+    cs_light.general.accent_color = accent
+    cs_light.general.name = f'Breeze SSY/{numbering} {name} Light'
+    cs_light.general.name_translations.clear()
+    cs_light.general.name_translations['zh_CN'] = f'Breeze SSY/{numbering} {name} 微风{zh_name}浅色'
+    with open('output/color-schemes/' + cs_light.general.color_scheme + '.colors', 'w', encoding='utf-8') as output:
+        output.write(cs_copyright_header)
+        dump_color_scheme(cs_light, output)
+    with open('output/color-schemes/' + cs_light.general.color_scheme + '.png', 'wb') as output:
+        save_color_scheme_visualization(cs_light, output)
 
-    dark.general.color_scheme = f'BreezeAdapt_{numbering}{name}_Dark'
-    dark.general.accent_color = accent
-    dark.general.name = f'Breeze SSY/{numbering} {name} Dark'
-    dark.general.name_translations.clear()
-    dark.general.name_translations['zh_CN'] = f'Breeze SSY/{numbering} {name} 微风{zh_name}深色'
-    with open('output/color-schemes/' + dark.general.color_scheme + '.colors', 'w', encoding='utf-8') as output:
-        output.write(copyright_header)
-        dump_color_scheme(dark, output)
-    with open('output/color-schemes/' + dark.general.color_scheme + '.png', 'wb') as output:
-        save_color_scheme_visualization(dark, output)
+    cs_dark.general.color_scheme = f'BreezeAdapt_{numbering}{name}_Dark'
+    cs_dark.general.accent_color = accent
+    cs_dark.general.name = f'Breeze SSY/{numbering} {name} Dark'
+    cs_dark.general.name_translations.clear()
+    cs_dark.general.name_translations['zh_CN'] = f'Breeze SSY/{numbering} {name} 微风{zh_name}深色'
+    with open('output/color-schemes/' + cs_dark.general.color_scheme + '.colors', 'w', encoding='utf-8') as output:
+        output.write(cs_copyright_header)
+        dump_color_scheme(cs_dark, output)
+    with open('output/color-schemes/' + cs_dark.general.color_scheme + '.png', 'wb') as output:
+        save_color_scheme_visualization(cs_dark, output)
+
+    os.makedirs('output/syntax-highlighting-themes/', exist_ok=True)
+    sh_light['metadata']['name'] = f'GitHub SSY/{numbering} {name} Light'
+    sh_light['metadata']['copyright'] += sh_copyright_lines
+    with open(f'output/syntax-highlighting-themes/GitHubAdapt_{numbering}{name}_Light.theme', 'w', encoding='utf-8') as output:
+        json.dump(sh_light, output, ensure_ascii=False, indent='    ')
+    sh_dark['metadata']['name'] = f'GitHub SSY/{numbering} {name} Dark'
+    sh_dark['metadata']['copyright'] += sh_copyright_lines
+    with open(f'output/syntax-highlighting-themes/GitHubAdapt_{numbering}{name}_Dark.theme', 'w', encoding='utf-8') as output:
+        json.dump(sh_dark, output, ensure_ascii=False, indent='    ')
 
 def param_probe(
     accent: Color,

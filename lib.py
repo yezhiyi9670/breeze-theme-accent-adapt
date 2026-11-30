@@ -59,6 +59,8 @@ class Color(BaseModel):
 
     @classmethod
     def parse_hex(cls, value: str) -> Color:
+        if value.startswith('#'):
+            value = value[1:]
         assert len(value) == 6, f'Expected color hex "{value}" to be of length 6.'
         assert set(value).issubset('0123456789abcdefABCDEF'), f'Expected color hex "{value}" to be hex.'
         return cls.parse(f'{int(value[0:2], 16)},{int(value[2:4], 16)},{int(value[4:6], 16)}')
@@ -92,6 +94,14 @@ class Color(BaseModel):
         if self.alpha is not None:
             channels.append(self.alpha)
         return ",".join(str(channel) for channel in channels)
+
+    def to_hex(self) -> str:
+        """Render the color in `#`-prefixed 6-digit lowercase hex notation."""
+        channels = [self.red, self.green, self.blue]
+        return '#' + ''.join([
+            hex(channel)[2:].ljust(2, '0')
+            for channel in channels
+        ])
 
     def __str__(self) -> str:
         return self.to_kde()

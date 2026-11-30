@@ -1,6 +1,6 @@
 # theme-accent-adapt
 
-A script that modifies KDE Plasma's Breeze color scheme (taken from Plasma 6.7.5) to use different accent colors while maintaining reasonable perceptual lightness and foreground-background contrast.
+A script that modifies KDE Plasma's Breeze color scheme (taken from Plasma 6.7.5) and GitHub syntax highlighting theme (taken from KWrite 26.08.1) to use different accent colors while maintaining reasonable perceptual lightness and foreground-background contrast.
 
 Mainly there because the Plasma's built-in custom accent color feature does not please me a lot:
 
@@ -18,6 +18,8 @@ Mainly there because the Plasma's built-in custom accent color feature does not 
 
 ## What the adaptation does
 
+For KDE Plasma color scheme:
+
 - Creates derived versions of the Plasma's Breeze color schemes that use other accent colors rather than the default light blue.
 - Keeps the hue and saturation of the new accent color, while fixing its lightness, so the color will never appear too bright or too dark.
 - Also recolors "active" text foreground colors according to the new accent color.
@@ -26,6 +28,13 @@ Mainly there because the Plasma's built-in custom accent color feature does not 
 - Ensures that the foreground color of selected items are always white (or for functional colors, brighter than the background).
 - Ensures that foreground colors have good contrast with the normal-state background colors.
 - Also recolors all the subtly blue-tinted grayish colors according to the new accent color, so the UI will have consistent tints derived from the chosen accent color and not leftovers of the blueish default theme.
+
+For syntax highlighting themes (GitHub theme is chosen instead of Breeze because I find it visually cleaner):
+
+- Modifies background and selection background color to match the corresponding KDE Plasma color scheme exactly.
+  (This is what makes KWrite and Kate automatically select the adapted highlighting theme based on the color scheme)
+- Modifies code folding color to match color scheme's alternate selection background color (a dimmer version of the selection background color).
+- Ensures that selected text color has reasonable contrast against selection background.
 
 ## To run it by yourself
 
@@ -44,6 +53,4 @@ $ rm output/*.colors output/*.png
 $ python main.py
 ```
 
-Collect the outputs in `output/`.
-
-To install color schemes to your user profile, copy `.colors` files to `~/.local/share/color-schemes/`.
+Collect the outputs in `output/`. See installation instructions in [output/README.md](./output/README.md).
