@@ -30,11 +30,11 @@ IntensityEffect=0
 
 [Colors:Button]
 BackgroundAlternate=96,79,36
-BackgroundNormal=45,44,40
+BackgroundNormal=44,44,40
 DecorationFocus=157,128,48
 DecorationHover=157,128,48
-ForegroundActive=192,158,65
-ForegroundInactive=171,168,160
+ForegroundActive=238,205,120
+ForegroundInactive=169,169,160
 ForegroundLink=29,153,243
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -44,11 +44,11 @@ ForegroundVisited=155,89,182
 
 [Colors:Complementary]
 BackgroundAlternate=96,79,36
-BackgroundNormal=36,34,32
+BackgroundNormal=35,35,32
 DecorationFocus=157,128,48
 DecorationHover=157,128,48
-ForegroundActive=192,158,65
-ForegroundInactive=171,168,160
+ForegroundActive=238,205,120
+ForegroundInactive=169,169,160
 ForegroundLink=29,153,243
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -57,12 +57,12 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Header]
-BackgroundAlternate=36,34,32
-BackgroundNormal=45,44,40
+BackgroundAlternate=35,35,32
+BackgroundNormal=44,44,40
 DecorationFocus=157,128,48
 DecorationHover=157,128,48
-ForegroundActive=192,158,65
-ForegroundInactive=171,168,160
+ForegroundActive=238,205,120
+ForegroundInactive=169,169,160
 ForegroundLink=29,153,243
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -71,12 +71,12 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Header][Inactive]
-BackgroundAlternate=45,44,40
-BackgroundNormal=36,34,32
+BackgroundAlternate=44,44,40
+BackgroundNormal=35,35,32
 DecorationFocus=157,128,48
 DecorationHover=157,128,48
-ForegroundActive=192,158,65
-ForegroundInactive=171,168,160
+ForegroundActive=238,205,120
+ForegroundInactive=169,169,160
 ForegroundLink=29,153,243
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -99,12 +99,12 @@ ForegroundPositive=65,250,144
 ForegroundVisited=228,201,240
 
 [Colors:Tooltip]
-BackgroundAlternate=36,34,32
-BackgroundNormal=45,44,40
+BackgroundAlternate=35,35,32
+BackgroundNormal=44,44,40
 DecorationFocus=157,128,48
 DecorationHover=157,128,48
-ForegroundActive=192,158,65
-ForegroundInactive=171,168,160
+ForegroundActive=238,205,120
+ForegroundInactive=169,169,160
 ForegroundLink=29,153,243
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -113,12 +113,12 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:View]
-BackgroundAlternate=32,31,28
-BackgroundNormal=23,22,20
+BackgroundAlternate=31,31,28
+BackgroundNormal=22,22,20
 DecorationFocus=157,128,48
 DecorationHover=157,128,48
-ForegroundActive=192,158,65
-ForegroundInactive=171,168,160
+ForegroundActive=238,205,120
+ForegroundInactive=169,169,160
 ForegroundLink=29,153,243
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -127,12 +127,12 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Window]
-BackgroundAlternate=45,44,40
-BackgroundNormal=36,34,32
+BackgroundAlternate=44,44,40
+BackgroundNormal=35,35,32
 DecorationFocus=157,128,48
 DecorationHover=157,128,48
-ForegroundActive=192,158,65
-ForegroundInactive=171,168,160
+ForegroundActive=238,205,120
+ForegroundInactive=169,169,160
 ForegroundLink=29,153,243
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -151,9 +151,9 @@ Name[zh_CN]=Breeze SSY/577 Amber 微风琥珀深色
 contrast=4
 
 [WM]
-activeBackground=45,43,38
+activeBackground=44,44,38
 activeBlend=252,252,252
 activeForeground=252,252,252
-inactiveBackground=36,34,32
-inactiveBlend=171,168,160
-inactiveForeground=171,168,160
+inactiveBackground=35,35,32
+inactiveBlend=169,169,160
+inactiveForeground=169,169,160

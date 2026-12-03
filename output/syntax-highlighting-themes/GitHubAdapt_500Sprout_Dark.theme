@@ -304,7 +304,7 @@
     "editor-colors": {
         "BackgroundColor": "#141615",
         "BracketMatching": "#65676a",
-        "CodeFolding": "#2e5c43",
+        "CodeFolding": "#2e5c42",
         "CurrentLine": "#2b3036",
         "CurrentLineNumber": "#e1e4e8",
         "IconBorder": "#24292e",

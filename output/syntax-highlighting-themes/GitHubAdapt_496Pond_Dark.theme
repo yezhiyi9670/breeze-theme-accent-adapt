@@ -302,9 +302,9 @@
         }
     },
     "editor-colors": {
-        "BackgroundColor": "#141615",
+        "BackgroundColor": "#141616",
         "BracketMatching": "#65676a",
-        "CodeFolding": "#295c4d",
+        "CodeFolding": "#2a5c4b",
         "CurrentLine": "#2b3036",
         "CurrentLineNumber": "#e1e4e8",
         "IconBorder": "#24292e",

@@ -67,28 +67,29 @@ def derive_accent(
         if s.strip() != ''
     ]
 
-    # param_probe(light.color_sets['Colors:Selection'].background_normal, {
-    #     'text_normal': light.color_sets['Colors:View'].foreground_normal,
-    #     'text_active': light.color_sets['Colors:View'].foreground_active,
-    #     'text_inactive': light.color_sets['Colors:View'].foreground_inactive,
-    #     'bg_alt': light.color_sets['Colors:Button'].background_alternate,
-    #     'bg_fog': light.color_sets['Colors:Header'].background_normal,
-    #     'bg_mist': light.color_sets['Colors:Header][Inactive'].background_alternate,
-    #     'bg_ice': light.color_sets['Colors:Header][Inactive'].background_normal,
+    # param_probe(cs_light.color_sets['Colors:Selection'].background_normal, {
+    #     'text_normal_l': cs_light.color_sets['Colors:View'].foreground_normal,
+    #     'text_active_l': cs_light.color_sets['Colors:View'].foreground_active,
+    #     'text_inactive_l': cs_light.color_sets['Colors:View'].foreground_inactive,
+    #     'bg_alt_l': cs_light.color_sets['Colors:Button'].background_alternate,
+    #     'bg_fog_l': cs_light.color_sets['Colors:Header'].background_normal,
+    #     'bg_mist_l': cs_light.color_sets['Colors:Header][Inactive'].background_alternate,
+    #     'bg_ice_l': cs_light.color_sets['Colors:Header][Inactive'].background_normal,
     # })
-    # param_probe(dark.color_sets['Colors:Selection'].background_normal, {
-    #     'text_normal': dark.color_sets['Colors:View'].foreground_normal,
-    #     'text_active': dark.color_sets['Colors:View'].foreground_active,
-    #     'text_inactive': dark.color_sets['Colors:View'].foreground_inactive,
-    #     'bg_alt': dark.color_sets['Colors:Button'].background_alternate,
-    #     'bg_diorite': light.color_sets['Colors:Complementary'].background_normal,
-    #     'bg_stone': dark.color_sets['Colors:Header'].background_normal,
-    #     'bg_andesite': dark.wm.active_background if dark.wm else Color.parse_hex('000000'),
-    #     'bg_slate': dark.color_sets['Colors:Header'].background_alternate,
-    #     'bg_deepslate': dark.color_sets['Colors:View'].background_alternate,
-    #     'bg_bedrock': light.color_sets['Colors:Complementary'].background_alternate,
-    #     'bg_obsidian': dark.color_sets['Colors:View'].background_normal,
+    # param_probe(cs_dark.color_sets['Colors:Selection'].background_normal, {
+    #     'text_normal_d': cs_dark.color_sets['Colors:View'].foreground_normal,
+    #     'text_active_d': cs_dark.color_sets['Colors:View'].foreground_active,
+    #     'text_inactive_d': cs_dark.color_sets['Colors:View'].foreground_inactive,
+    #     'bg_alt_d': cs_dark.color_sets['Colors:Button'].background_alternate,
+    #     'bg_diorite_d': cs_light.color_sets['Colors:Complementary'].background_normal,
+    #     'bg_stone_d': cs_dark.color_sets['Colors:Header'].background_normal,
+    #     'bg_andesite_d': cs_dark.wm.active_background if cs_dark.wm else Color.parse_hex('000000'),
+    #     'bg_slate_d': cs_dark.color_sets['Colors:Header'].background_alternate,
+    #     'bg_deepslate_d': cs_dark.color_sets['Colors:View'].background_alternate,
+    #     'bg_bedrock_d': cs_light.color_sets['Colors:Complementary'].background_alternate,
+    #     'bg_obsidian_d': cs_dark.color_sets['Colors:View'].background_normal,
     # })
+    # sys.exit(1)
 
     selection_polarity_l = 1
     selection_background_l = accent.with_lightness(0.65)
@@ -97,27 +98,25 @@ def derive_accent(
     focus_decoration_d = accent.with_lightness(0.55)
     hover_decoration_l = accent.with_lightness(0.65)
     hover_decoration_d = accent.with_lightness(0.55)
-    bg_alt_l = accent.mult_saturation(0.933).with_lightness(0.824)
-    bg_alt_d = accent.mult_saturation(0.806).with_lightness(0.346)
     
-    text_normal_l = accent.mult_saturation(0.080).with_lightness(0.164)
-    text_normal_d = accent.mult_saturation(0.080).with_lightness(0.990)
-    text_active_l = accent.with_lightness(0.4)
-    text_active_d = accent.with_lightness(0.667)
-    text_inactive_l = accent.mult_saturation(0.156).with_lightness(0.517)
-    text_inactive_d = accent.mult_saturation(0.100).with_lightness(0.687)
-    
-    bg_fog_l = accent.mult_saturation(0.056).with_lightness(0.890)
-    bg_mist_l = accent.mult_saturation(0.066).with_lightness(0.908)
-    bg_ice_l = accent.mult_saturation(0.057).with_lightness(0.947)
-
-    bg_diorite_d = accent.mult_saturation(0.094).with_lightness(0.197)    
-    bg_stone_d = accent.mult_saturation(0.086).with_lightness(0.190)
-    bg_andesite_d = accent.mult_saturation(0.122).with_lightness(0.188)
-    bg_slate_d = accent.mult_saturation(0.085).with_lightness(0.151)
-    bg_deepslate_d = accent.mult_saturation(0.080).with_lightness(0.135)
-    bg_bedrock_d = accent.mult_saturation(0.078).with_lightness(0.130)
-    bg_obsidian_d = accent.mult_saturation(0.077).with_lightness(0.098)
+    text_normal_l=accent.rotate_hue(12.081).mult_saturation(0.080).with_lightness(0.164)
+    text_active_l=accent
+    text_inactive_l=accent.rotate_hue(12.246).mult_saturation(0.156).with_lightness(0.517)
+    bg_alt_l=accent.rotate_hue(6.003).mult_saturation(0.933).with_lightness(0.824)
+    bg_fog_l=accent.rotate_hue(11.848).mult_saturation(0.056).with_lightness(0.890)
+    bg_mist_l=accent.rotate_hue(11.848).mult_saturation(0.066).with_lightness(0.908)
+    bg_ice_l=accent.rotate_hue(11.827).mult_saturation(0.057).with_lightness(0.947)
+    text_normal_d=accent.rotate_hue(123.987).mult_saturation(0.000).with_lightness(0.990)
+    text_active_d=accent
+    text_inactive_d=accent.rotate_hue(12.016).mult_saturation(0.100).with_lightness(0.687)
+    bg_alt_d=accent.rotate_hue(-1.350).mult_saturation(0.806).with_lightness(0.346)
+    bg_diorite_d=accent.rotate_hue(12.122).mult_saturation(0.094).with_lightness(0.197)
+    bg_stone_d=accent.rotate_hue(19.555).mult_saturation(0.086).with_lightness(0.190)
+    bg_andesite_d=accent.rotate_hue(12.212).mult_saturation(0.122).with_lightness(0.188)
+    bg_slate_d=accent.rotate_hue(12.097).mult_saturation(0.085).with_lightness(0.151)
+    bg_deepslate_d=accent.rotate_hue(22.349).mult_saturation(0.080).with_lightness(0.135)
+    bg_bedrock_d=accent.rotate_hue(0.798).mult_saturation(0.078).with_lightness(0.130)
+    bg_obsidian_d=accent.rotate_hue(12.071).mult_saturation(0.077).with_lightness(0.098)
 
     cs_light.color_sets['Colors:Selection'].background_normal = selection_background_l
     cs_dark.color_sets['Colors:Selection'].background_normal = selection_background_d
@@ -290,15 +289,23 @@ def param_probe(
     accent: Color,
     entries: dict[str, Color]
 ):
+    base_light = accent.to_okhsl().lightness
     base_sat = accent.to_okhsl().saturation
+    base_hue = accent.to_okhsl().hue
     print(f'Accent: {accent.to_okhsl()}', file=sys.stderr)
     for key, value in entries.items():
         rel_sat = value.to_okhsl().saturation / base_sat
         light = value.to_okhsl().lightness
-        if math.isclose(1.0, rel_sat):
-            print(f'{key}: accent.with_lightness({light:.3f})', file=sys.stderr)
-        else:
-            print(f'{key}: accent.mult_saturation({rel_sat:.3f}).with_lightness({light:.3f})', file=sys.stderr)
+        rel_hue = (value.to_okhsl().hue - base_hue + 180) % 360 - 180
+        print(f'{key}=accent', file=sys.stderr, end='')
+        
+        if not math.isclose(0.0, rel_hue):
+            print(f'.rotate_hue({rel_hue:.3f})', file=sys.stderr, end='')
+        if not math.isclose(1.0, rel_sat):
+            print(f'.mult_saturation({rel_sat:.3f})', file=sys.stderr, end='')
+        if not math.isclose(base_light, light):
+            print(f'.with_lightness({light:.3f})', file=sys.stderr, end='')
+        print(file=sys.stderr)
 
 if __name__ == '__main__':
     main()

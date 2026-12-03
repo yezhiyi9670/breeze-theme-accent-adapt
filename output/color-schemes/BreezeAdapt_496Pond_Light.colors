@@ -29,26 +29,26 @@ IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate=125,228,196
+BackgroundAlternate=124,228,205
 BackgroundNormal=252,252,252
 DecorationFocus=73,180,149
 DecorationHover=73,180,149
-ForegroundActive=39,108,88
-ForegroundInactive=112,128,122
+ForegroundActive=80,191,160
+ForegroundInactive=111,127,124
 ForegroundLink=41,128,185
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
-ForegroundNormal=35,39,37
+ForegroundNormal=35,39,38
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Complementary]
 BackgroundAlternate=28,30,29
-BackgroundNormal=42,47,45
+BackgroundNormal=41,47,46
 DecorationFocus=58,150,124
 DecorationHover=58,150,124
-ForegroundActive=76,185,154
-ForegroundInactive=161,170,167
+ForegroundActive=141,242,210
+ForegroundInactive=160,171,169
 ForegroundLink=29,153,243
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -57,35 +57,35 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Header]
-BackgroundAlternate=239,240,239
-BackgroundNormal=222,224,223
+BackgroundAlternate=239,240,240
+BackgroundNormal=222,224,224
 DecorationFocus=73,180,149
 DecorationHover=73,180,149
-ForegroundActive=39,108,88
-ForegroundInactive=112,128,122
+ForegroundActive=64,162,134
+ForegroundInactive=111,127,124
 ForegroundLink=41,128,185
 ForegroundNegative=218,68,83
 ForegroundNeutral=221,103,0
-ForegroundNormal=35,39,37
+ForegroundNormal=35,39,38
 ForegroundPositive=38,168,93
 ForegroundVisited=155,89,182
 
 [Colors:Header][Inactive]
-BackgroundAlternate=227,230,228
-BackgroundNormal=239,240,239
+BackgroundAlternate=227,229,229
+BackgroundNormal=239,240,240
 DecorationFocus=73,180,149
 DecorationHover=73,180,149
-ForegroundActive=39,108,88
-ForegroundInactive=112,128,122
+ForegroundActive=73,179,149
+ForegroundInactive=111,127,124
 ForegroundLink=41,128,185
 ForegroundNegative=218,68,83
-ForegroundNeutral=243,115,0
-ForegroundNormal=35,39,37
+ForegroundNeutral=244,115,0
+ForegroundNormal=35,39,38
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Selection]
-BackgroundAlternate=125,228,196
+BackgroundAlternate=124,228,205
 BackgroundNormal=73,180,149
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
@@ -99,16 +99,16 @@ ForegroundPositive=208,255,220
 ForegroundVisited=246,237,250
 
 [Colors:Tooltip]
-BackgroundAlternate=239,240,239
+BackgroundAlternate=239,240,240
 BackgroundNormal=247,247,247
 DecorationFocus=73,180,149
 DecorationHover=73,180,149
-ForegroundActive=39,108,88
-ForegroundInactive=112,128,122
+ForegroundActive=77,186,155
+ForegroundInactive=111,127,124
 ForegroundLink=41,128,185
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
-ForegroundNormal=35,39,37
+ForegroundNormal=35,39,38
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
@@ -117,26 +117,26 @@ BackgroundAlternate=247,247,247
 BackgroundNormal=255,255,255
 DecorationFocus=73,180,149
 DecorationHover=73,180,149
-ForegroundActive=39,108,88
-ForegroundInactive=112,128,122
+ForegroundActive=82,195,162
+ForegroundInactive=111,127,124
 ForegroundLink=41,128,185
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
-ForegroundNormal=35,39,37
+ForegroundNormal=35,39,38
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Window]
-BackgroundAlternate=227,230,228
-BackgroundNormal=239,240,239
+BackgroundAlternate=227,229,229
+BackgroundNormal=239,240,240
 DecorationFocus=73,180,149
 DecorationHover=73,180,149
-ForegroundActive=39,108,88
-ForegroundInactive=112,128,122
+ForegroundActive=73,179,149
+ForegroundInactive=111,127,124
 ForegroundLink=41,128,185
 ForegroundNegative=218,68,83
-ForegroundNeutral=243,115,0
-ForegroundNormal=35,39,37
+ForegroundNeutral=244,115,0
+ForegroundNormal=35,39,38
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
@@ -151,9 +151,9 @@ Name[zh_CN]=Breeze SSY/496 Pond 微风小塘浅色
 contrast=4
 
 [WM]
-activeBackground=227,230,228
-activeBlend=227,230,228
-activeForeground=35,39,37
-inactiveBackground=239,240,239
-inactiveBlend=239,240,239
-inactiveForeground=112,128,122
+activeBackground=227,229,229
+activeBlend=227,229,229
+activeForeground=35,39,38
+inactiveBackground=239,240,240
+inactiveBlend=239,240,240
+inactiveForeground=111,127,124
