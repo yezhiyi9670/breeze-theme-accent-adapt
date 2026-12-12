@@ -264,7 +264,8 @@ def derive_accent(
                 value['selected-text-color'] = Color.parse_hex(value['selected-text-color']).rotate_hue(sh_relative_hue).to_hex()
                 value['text-color'] = Color.parse_hex(value['text-color']).rotate_hue(sh_relative_hue).to_hex()
         for key, value in c['editor-colors'].items():
-            c['editor-colors'][key] = Color.parse_hex(value).rotate_hue(sh_relative_hue).to_hex()
+            # Treat these as functional colors, rotate according to accent hue delta
+            c['editor-colors'][key] = Color.parse_hex(value).rotate_hue(relative_hue).to_hex()
 
     # Must be exact-match for KWrite to automatically auto-infer the theme
     sh_light['editor-colors']['BackgroundColor'] = cs_light.color_sets['Colors:View'].background_normal.to_hex()
