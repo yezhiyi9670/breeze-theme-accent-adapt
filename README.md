@@ -29,9 +29,9 @@ For KDE Plasma color scheme:
 - Ensures that foreground colors have good contrast with the normal-state background colors.
 - Also recolors all the subtly blue-tinted grayish colors according to the new accent color, so the UI will have consistent tints derived from the chosen accent color and not leftovers of the blueish default theme.
 
-For syntax highlighting themes (Also Breeze but with a -150deg initial hue rotate):
+For syntax highlighting themes (Also Breeze):
 
-- Everything is hue-rotated together with theme accent.
+- Everything is hue-rotated together with theme accent to make VerbatimString match with current accent color.
 - Modifies background and selection background color to match the corresponding KDE Plasma color scheme exactly.
   (This is what makes KWrite and Kate automatically select the adapted highlighting theme based on the color scheme)
 - Modifies code folding color to match color scheme's alternate selection background color (a dimmer version of the selection background color).

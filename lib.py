@@ -99,7 +99,7 @@ class Color(BaseModel):
         """Render the color in `#`-prefixed 6-digit lowercase hex notation."""
         channels = [self.red, self.green, self.blue]
         return '#' + ''.join([
-            hex(channel)[2:].ljust(2, '0')
+            hex(channel)[2:].rjust(2, '0')
             for channel in channels
         ])
 
@@ -167,7 +167,9 @@ class Color(BaseModel):
 
     def rotate_hue(self, degrees: float) -> Color:
         """Rotate the OKHSL hue by *degrees*."""
-        return self.with_okhsl(hue=self.to_okhsl().hue + degrees)
+        rotated = self.with_okhsl(hue=self.to_okhsl().hue + degrees)
+        assert abs(self.to_okhsl().lightness - rotated.to_okhsl().lightness) < 0.05
+        return rotated
 
     def with_saturation(self, saturation: float) -> Color:
         """Return a copy with a different OKHSL saturation."""

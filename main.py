@@ -95,16 +95,23 @@ def derive_accent(
     # sys.exit(1)
 
     relative_hue = 0
-    sh_relative_hue = 0
+    sh_relative_hue_l = 0
+    sh_relative_hue_d = 0
     if accent.to_okhsl().saturation >= 0.2:
         # Don't rotate for very low saturation accents
         relative_hue = accent.to_okhsl().hue - cs_light.color_sets['Colors:Selection'].background_normal.to_okhsl().hue
-        # sh_relative_hue = accent.to_okhsl().hue - Color.parse_hex(sh_light['text-styles']['String']['text-color']).to_okhsl().hue
-        sh_relative_hue = -150 + relative_hue
+        sh_relative_hue_l = (
+            accent.to_okhsl().hue
+            - Color.parse_hex(sh_light['text-styles']['VerbatimString']['text-color']).to_okhsl().hue
+        )
+        sh_relative_hue_d = (
+            accent.to_okhsl().hue
+            - Color.parse_hex(sh_dark['text-styles']['VerbatimString']['text-color']).to_okhsl().hue
+        )
+        # sh_relative_hue = -150 + relative_hue
     relative_hue = (relative_hue + 180) % 360 - 180
-    sh_relative_hue = (sh_relative_hue + 180) % 360 - 180
-    # relative_hue *= accent.to_okhsl().saturation
-    # sh_relative_hue *= accent.to_okhsl().saturation
+    sh_relative_hue_l = (sh_relative_hue_l + 180) % 360 - 180
+    sh_relative_hue_d = (sh_relative_hue_d + 180) % 360 - 180
 
     selection_polarity_l = 1
     selection_background_l = accent.with_lightness(0.65)
@@ -251,9 +258,7 @@ def derive_accent(
 
     # Hue-rotate everything
     for c in (sh_light, sh_dark):
-        selection_bg = Color.parse_hex(sh_light['editor-colors']['TextSelection'])
-        diff = 0.30
-        polarity = 1
+        sh_relative_hue = sh_relative_hue_l if c is sh_light else sh_relative_hue_d
         for style in [ c['text-styles'], *c['custom-styles'].values() ]:
             for key, value in style.items():
                 value['selected-text-color'] = Color.parse_hex(value['selected-text-color']).rotate_hue(sh_relative_hue).to_hex()
@@ -271,8 +276,8 @@ def derive_accent(
     sh_dark['editor-colors']['CodeFolding'] = cs_dark.color_sets['Colors:Selection'].background_alternate.to_hex()
 
     # Personal choice: quieter tab markers
-    sh_light['editor-colors']['TabMarker'] = '#e1e1e1'
-    sh_dark['editor-colors']['TabMarker'] = '#333333'
+    # sh_light['editor-colors']['TabMarker'] = '#e1e1e1'
+    # sh_dark['editor-colors']['TabMarker'] = '#333333'
 
     # Selected text contrast assurance
     for c in (sh_light, sh_dark):
