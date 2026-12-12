@@ -35,12 +35,12 @@ DecorationFocus=207,75,143
 DecorationHover=207,75,143
 ForegroundActive=222,91,156
 ForegroundInactive=175,165,167
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,60,133
+ForegroundNegative=91,147,57
+ForegroundNeutral=0,187,138
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=104,138,251
+ForegroundVisited=155,112,55
 
 [Colors:Complementary]
 BackgroundAlternate=124,51,89
@@ -49,12 +49,12 @@ DecorationFocus=207,75,143
 DecorationHover=207,75,143
 ForegroundActive=222,91,156
 ForegroundInactive=175,165,167
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,60,133
+ForegroundNegative=91,147,57
+ForegroundNeutral=0,187,138
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=104,138,251
+ForegroundVisited=155,112,55
 
 [Colors:Header]
 BackgroundAlternate=38,33,34
@@ -63,12 +63,12 @@ DecorationFocus=207,75,143
 DecorationHover=207,75,143
 ForegroundActive=222,91,156
 ForegroundInactive=175,165,167
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,60,133
+ForegroundNegative=91,147,57
+ForegroundNeutral=0,187,138
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=104,138,251
+ForegroundVisited=155,112,55
 
 [Colors:Header][Inactive]
 BackgroundAlternate=47,42,43
@@ -77,12 +77,12 @@ DecorationFocus=207,75,143
 DecorationHover=207,75,143
 ForegroundActive=222,91,156
 ForegroundInactive=175,165,167
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,60,133
+ForegroundNegative=91,147,57
+ForegroundNeutral=0,187,138
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=104,138,251
+ForegroundVisited=155,112,55
 
 [Colors:Selection]
 BackgroundAlternate=124,51,89
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=252,252,252
 ForegroundInactive=208,213,217
-ForegroundLink=254,203,121
-ForegroundNegative=249,197,197
-ForegroundNeutral=255,198,167
+ForegroundLink=49,241,239
+ForegroundNegative=168,235,125
+ForegroundNeutral=0,249,185
 ForegroundNormal=252,252,252
-ForegroundPositive=65,250,144
-ForegroundVisited=227,201,239
+ForegroundPositive=196,211,254
+ForegroundVisited=241,206,163
 
 [Colors:Tooltip]
 BackgroundAlternate=38,33,34
@@ -105,12 +105,12 @@ DecorationFocus=207,75,143
 DecorationHover=207,75,143
 ForegroundActive=222,91,156
 ForegroundInactive=175,165,167
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,60,133
+ForegroundNegative=91,147,57
+ForegroundNeutral=0,187,138
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=104,138,251
+ForegroundVisited=155,112,55
 
 [Colors:View]
 BackgroundAlternate=34,30,30
@@ -119,12 +119,12 @@ DecorationFocus=207,75,143
 DecorationHover=207,75,143
 ForegroundActive=222,91,156
 ForegroundInactive=175,165,167
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,60,133
+ForegroundNegative=91,147,57
+ForegroundNeutral=0,187,138
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=104,138,251
+ForegroundVisited=155,112,55
 
 [Colors:Window]
 BackgroundAlternate=47,42,43
@@ -133,12 +133,12 @@ DecorationFocus=207,75,143
 DecorationHover=207,75,143
 ForegroundActive=222,91,156
 ForegroundInactive=175,165,167
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,60,133
+ForegroundNegative=91,147,57
+ForegroundNeutral=0,187,138
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=104,138,251
+ForegroundVisited=155,112,55
 
 [General]
 ColorScheme=BreezeAdapt_L12Coral_Dark

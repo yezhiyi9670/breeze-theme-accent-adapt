@@ -35,12 +35,12 @@ DecorationFocus=230,124,95
 DecorationHover=230,124,95
 ForegroundActive=222,111,80
 ForegroundInactive=135,120,113
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=188,87,43
+ForegroundNegative=42,148,131
+ForegroundNeutral=0,179,201
 ForegroundNormal=40,37,35
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=197,86,249
+ForegroundVisited=119,128,59
 
 [Colors:Complementary]
 BackgroundAlternate=32,29,28
@@ -49,12 +49,12 @@ DecorationFocus=203,95,65
 DecorationHover=203,95,65
 ForegroundActive=222,111,80
 ForegroundInactive=174,166,161
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=230,106,19
+ForegroundNegative=42,148,131
+ForegroundNeutral=0,179,201
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=197,86,249
+ForegroundVisited=119,128,59
 
 [Colors:Header]
 BackgroundAlternate=241,240,239
@@ -63,12 +63,12 @@ DecorationFocus=230,124,95
 DecorationHover=230,124,95
 ForegroundActive=216,105,74
 ForegroundInactive=135,120,113
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=221,104,0
+ForegroundLink=188,87,43
+ForegroundNegative=42,148,131
+ForegroundNeutral=0,160,180
 ForegroundNormal=40,37,35
-ForegroundPositive=38,168,93
-ForegroundVisited=155,89,182
+ForegroundPositive=194,75,248
+ForegroundVisited=119,128,59
 
 [Colors:Header][Inactive]
 BackgroundAlternate=230,228,227
@@ -77,12 +77,12 @@ DecorationFocus=230,124,95
 DecorationHover=230,124,95
 ForegroundActive=222,111,80
 ForegroundInactive=135,120,113
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=244,115,0
+ForegroundLink=188,87,43
+ForegroundNegative=42,148,131
+ForegroundNeutral=0,177,199
 ForegroundNormal=40,37,35
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=197,86,249
+ForegroundVisited=119,128,59
 
 [Colors:Selection]
 BackgroundAlternate=245,192,171
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=255,255,255
 ForegroundInactive=239,241,244
-ForegroundLink=255,238,214
-ForegroundNegative=253,236,236
-ForegroundNeutral=255,237,227
+ForegroundLink=228,243,255
+ForegroundNegative=210,251,241
+ForegroundNeutral=213,248,255
 ForegroundNormal=255,255,255
-ForegroundPositive=208,255,220
-ForegroundVisited=246,237,250
+ForegroundPositive=247,236,254
+ForegroundVisited=239,245,215
 
 [Colors:Tooltip]
 BackgroundAlternate=241,240,239
@@ -105,12 +105,12 @@ DecorationFocus=230,124,95
 DecorationHover=230,124,95
 ForegroundActive=222,111,80
 ForegroundInactive=135,120,113
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=188,87,43
+ForegroundNegative=42,148,131
+ForegroundNeutral=0,179,201
 ForegroundNormal=40,37,35
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=197,86,249
+ForegroundVisited=119,128,59
 
 [Colors:View]
 BackgroundAlternate=247,247,247
@@ -119,12 +119,12 @@ DecorationFocus=230,124,95
 DecorationHover=230,124,95
 ForegroundActive=222,111,80
 ForegroundInactive=135,120,113
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=188,87,43
+ForegroundNegative=42,148,131
+ForegroundNeutral=0,179,201
 ForegroundNormal=40,37,35
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=197,86,249
+ForegroundVisited=119,128,59
 
 [Colors:Window]
 BackgroundAlternate=230,228,227
@@ -133,12 +133,12 @@ DecorationFocus=230,124,95
 DecorationHover=230,124,95
 ForegroundActive=222,111,80
 ForegroundInactive=135,120,113
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=244,115,0
+ForegroundLink=188,87,43
+ForegroundNegative=42,148,131
+ForegroundNeutral=0,177,199
 ForegroundNormal=40,37,35
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=197,86,249
+ForegroundVisited=119,128,59
 
 [General]
 ColorScheme=BreezeAdapt_600Fire_Light

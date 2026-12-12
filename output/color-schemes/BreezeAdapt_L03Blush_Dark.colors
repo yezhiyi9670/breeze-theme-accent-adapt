@@ -35,12 +35,12 @@ DecorationFocus=212,81,98
 DecorationHover=212,81,98
 ForegroundActive=220,88,105
 ForegroundInactive=176,165,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=249,78,72
+ForegroundNegative=54,150,103
+ForegroundNeutral=0,182,175
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=152,119,253
+ForegroundVisited=138,121,56
 
 [Colors:Complementary]
 BackgroundAlternate=127,53,63
@@ -49,12 +49,12 @@ DecorationFocus=212,81,98
 DecorationHover=212,81,98
 ForegroundActive=220,88,105
 ForegroundInactive=176,165,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=249,78,72
+ForegroundNegative=54,150,103
+ForegroundNeutral=0,182,175
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=152,119,253
+ForegroundVisited=138,121,56
 
 [Colors:Header]
 BackgroundAlternate=38,34,33
@@ -63,12 +63,12 @@ DecorationFocus=212,81,98
 DecorationHover=212,81,98
 ForegroundActive=220,88,105
 ForegroundInactive=176,165,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=249,78,72
+ForegroundNegative=54,150,103
+ForegroundNeutral=0,182,175
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=152,119,253
+ForegroundVisited=138,121,56
 
 [Colors:Header][Inactive]
 BackgroundAlternate=47,43,42
@@ -77,12 +77,12 @@ DecorationFocus=212,81,98
 DecorationHover=212,81,98
 ForegroundActive=220,88,105
 ForegroundInactive=176,165,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=249,78,72
+ForegroundNegative=54,150,103
+ForegroundNeutral=0,182,175
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=152,119,253
+ForegroundVisited=138,121,56
 
 [Colors:Selection]
 BackgroundAlternate=127,53,63
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=252,252,252
 ForegroundInactive=209,213,218
-ForegroundLink=254,203,123
-ForegroundNegative=249,198,198
-ForegroundNeutral=255,199,168
+ForegroundLink=136,228,254
+ForegroundNegative=128,240,176
+ForegroundNeutral=0,244,234
 ForegroundNormal=252,252,252
-ForegroundPositive=66,250,144
-ForegroundVisited=228,202,240
+ForegroundPositive=213,205,254
+ForegroundVisited=231,213,145
 
 [Colors:Tooltip]
 BackgroundAlternate=38,34,33
@@ -105,12 +105,12 @@ DecorationFocus=212,81,98
 DecorationHover=212,81,98
 ForegroundActive=220,88,105
 ForegroundInactive=176,165,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=249,78,72
+ForegroundNegative=54,150,103
+ForegroundNeutral=0,182,175
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=152,119,253
+ForegroundVisited=138,121,56
 
 [Colors:View]
 BackgroundAlternate=33,30,29
@@ -119,12 +119,12 @@ DecorationFocus=212,81,98
 DecorationHover=212,81,98
 ForegroundActive=220,88,105
 ForegroundInactive=176,165,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=249,78,72
+ForegroundNegative=54,150,103
+ForegroundNeutral=0,182,175
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=152,119,253
+ForegroundVisited=138,121,56
 
 [Colors:Window]
 BackgroundAlternate=47,43,42
@@ -133,12 +133,12 @@ DecorationFocus=212,81,98
 DecorationHover=212,81,98
 ForegroundActive=220,88,105
 ForegroundInactive=176,165,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=249,78,72
+ForegroundNegative=54,150,103
+ForegroundNeutral=0,182,175
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=152,119,253
+ForegroundVisited=138,121,56
 
 [General]
 ColorScheme=BreezeAdapt_L03Blush_Dark

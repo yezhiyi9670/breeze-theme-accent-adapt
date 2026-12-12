@@ -35,12 +35,12 @@ DecorationFocus=88,128,217
 DecorationHover=88,128,217
 ForegroundActive=71,111,202
 ForegroundInactive=165,167,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=120,133,253
+ForegroundNegative=197,97,38
+ForegroundNeutral=208,146,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=21,170,151
+ForegroundVisited=179,80,143
 
 [Colors:Complementary]
 BackgroundAlternate=50,79,136
@@ -49,12 +49,12 @@ DecorationFocus=88,128,217
 DecorationHover=88,128,217
 ForegroundActive=62,101,190
 ForegroundInactive=165,167,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=120,133,253
+ForegroundNegative=197,97,38
+ForegroundNeutral=208,146,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=21,170,151
+ForegroundVisited=179,80,143
 
 [Colors:Header]
 BackgroundAlternate=34,34,38
@@ -63,12 +63,12 @@ DecorationFocus=88,128,217
 DecorationHover=88,128,217
 ForegroundActive=71,111,202
 ForegroundInactive=165,167,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=120,133,253
+ForegroundNegative=197,97,38
+ForegroundNeutral=208,146,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=21,170,151
+ForegroundVisited=179,80,143
 
 [Colors:Header][Inactive]
 BackgroundAlternate=43,43,48
@@ -77,12 +77,12 @@ DecorationFocus=88,128,217
 DecorationHover=88,128,217
 ForegroundActive=62,101,190
 ForegroundInactive=165,167,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=120,133,253
+ForegroundNegative=197,97,38
+ForegroundNeutral=208,146,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=21,170,151
+ForegroundVisited=179,80,143
 
 [Colors:Selection]
 BackgroundAlternate=50,79,136
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=252,252,252
 ForegroundInactive=209,213,218
-ForegroundLink=254,203,123
-ForegroundNegative=249,198,198
-ForegroundNeutral=255,199,168
+ForegroundLink=229,219,29
+ForegroundNegative=249,201,178
+ForegroundNeutral=255,203,120
 ForegroundNormal=252,252,252
-ForegroundPositive=66,250,144
-ForegroundVisited=228,202,240
+ForegroundPositive=48,244,218
+ForegroundVisited=240,199,222
 
 [Colors:Tooltip]
 BackgroundAlternate=34,34,38
@@ -105,12 +105,12 @@ DecorationFocus=88,128,217
 DecorationHover=88,128,217
 ForegroundActive=71,111,202
 ForegroundInactive=165,167,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=120,133,253
+ForegroundNegative=197,97,38
+ForegroundNeutral=208,146,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=21,170,151
+ForegroundVisited=179,80,143
 
 [Colors:View]
 BackgroundAlternate=30,30,33
@@ -119,12 +119,12 @@ DecorationFocus=88,128,217
 DecorationHover=88,128,217
 ForegroundActive=52,88,172
 ForegroundInactive=165,167,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=120,133,253
+ForegroundNegative=197,97,38
+ForegroundNeutral=208,146,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=21,170,151
+ForegroundVisited=179,80,143
 
 [Colors:Window]
 BackgroundAlternate=43,43,48
@@ -133,12 +133,12 @@ DecorationFocus=88,128,217
 DecorationHover=88,128,217
 ForegroundActive=62,101,190
 ForegroundInactive=165,167,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=120,133,253
+ForegroundNegative=197,97,38
+ForegroundNeutral=208,146,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=21,170,151
+ForegroundVisited=179,80,143
 
 [General]
 ColorScheme=BreezeAdapt_465Crystal_Dark

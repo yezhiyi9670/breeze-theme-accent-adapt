@@ -52,14 +52,17 @@ def derive_accent(
     accent = accent.mult_saturation(BASE_SATURATION)
     print(f'============ SSY/{numbering} {name} {zh_name} ============')
 
+    # sh_basename = 'GitHub'
+    sh_basename = 'Breeze'
+
     with open('input/color-schemes/BreezeLight.colors', 'r', encoding='utf-8') as source:
         cs_light = load_color_scheme(source)
     with open('input/color-schemes/BreezeDark.colors', 'r', encoding='utf-8') as source:
         cs_dark = load_color_scheme(source)
     cs_copyright_header = open('input/color-schemes/copyright_header.txt', 'r', encoding='utf-8').read()
-    with open('input/syntax-highlighting-themes/GitHub Light.theme', 'r', encoding='utf-8') as source:
+    with open(f'input/syntax-highlighting-themes/{sh_basename} Light.theme', 'r', encoding='utf-8') as source:
         sh_light = json.load(source)
-    with open('input/syntax-highlighting-themes/GitHub Dark.theme', 'r', encoding='utf-8') as source:
+    with open(f'input/syntax-highlighting-themes/{sh_basename} Dark.theme', 'r', encoding='utf-8') as source:
         sh_dark = json.load(source)
     sh_copyright_lines = [
         s.strip()
@@ -90,6 +93,18 @@ def derive_accent(
     #     'bg_obsidian_d': cs_dark.color_sets['Colors:View'].background_normal,
     # })
     # sys.exit(1)
+
+    relative_hue = 0
+    sh_relative_hue = 0
+    if accent.to_okhsl().saturation >= 0.2:
+        # Don't rotate for very low saturation accents
+        relative_hue = accent.to_okhsl().hue - cs_light.color_sets['Colors:Selection'].background_normal.to_okhsl().hue
+        # sh_relative_hue = accent.to_okhsl().hue - Color.parse_hex(sh_light['text-styles']['String']['text-color']).to_okhsl().hue
+        sh_relative_hue = -150 + relative_hue
+    relative_hue = (relative_hue + 180) % 360 - 180
+    sh_relative_hue = (sh_relative_hue + 180) % 360 - 180
+    # relative_hue *= accent.to_okhsl().saturation
+    # sh_relative_hue *= accent.to_okhsl().saturation
 
     selection_polarity_l = 1
     selection_background_l = accent.with_lightness(0.65)
@@ -184,6 +199,15 @@ def derive_accent(
         c.color_sets['Colors:Complementary'].foreground_active = text_active_d
         c.color_sets['Colors:Complementary'].foreground_inactive = text_inactive_d
 
+    # Rotate functional colors (link, visited, negative, neutral, positive)
+    for c in (cs_light, cs_dark):
+        for key, value in c.color_sets.items():
+            value.foreground_link = value.foreground_link.rotate_hue(relative_hue)
+            value.foreground_visited = value.foreground_visited.rotate_hue(relative_hue)
+            value.foreground_negative = value.foreground_negative.rotate_hue(relative_hue)
+            value.foreground_neutral = value.foreground_neutral.rotate_hue(relative_hue)
+            value.foreground_positive = value.foreground_positive.rotate_hue(relative_hue)
+
     # Contrast assurance
     for c in (cs_light, cs_dark):
         for key, value in c.color_sets.items():
@@ -225,6 +249,18 @@ def derive_accent(
     cs_dark.color_sets['Colors:Complementary'].background_normal = bg_slate_d
     cs_dark.color_sets['Colors:Complementary'].background_alternate = bg_alt_d
 
+    # Hue-rotate everything
+    for c in (sh_light, sh_dark):
+        selection_bg = Color.parse_hex(sh_light['editor-colors']['TextSelection'])
+        diff = 0.30
+        polarity = 1
+        for style in [ c['text-styles'], *c['custom-styles'].values() ]:
+            for key, value in style.items():
+                value['selected-text-color'] = Color.parse_hex(value['selected-text-color']).rotate_hue(sh_relative_hue).to_hex()
+                value['text-color'] = Color.parse_hex(value['text-color']).rotate_hue(sh_relative_hue).to_hex()
+        for key, value in c['editor-colors'].items():
+            c['editor-colors'][key] = Color.parse_hex(value).rotate_hue(sh_relative_hue).to_hex()
+
     # Must be exact-match for KWrite to automatically auto-infer the theme
     sh_light['editor-colors']['BackgroundColor'] = cs_light.color_sets['Colors:View'].background_normal.to_hex()
     sh_light['editor-colors']['TextSelection'] = cs_light.color_sets['Colors:Selection'].background_normal.to_hex()
@@ -233,6 +269,10 @@ def derive_accent(
     # Cosmetic only
     sh_light['editor-colors']['CodeFolding'] = cs_light.color_sets['Colors:Selection'].background_alternate.to_hex()
     sh_dark['editor-colors']['CodeFolding'] = cs_dark.color_sets['Colors:Selection'].background_alternate.to_hex()
+
+    # Personal choice: quieter tab markers
+    sh_light['editor-colors']['TabMarker'] = '#e1e1e1'
+    sh_dark['editor-colors']['TabMarker'] = '#333333'
 
     # Selected text contrast assurance
     for c in (sh_light, sh_dark):
@@ -276,13 +316,13 @@ def derive_accent(
         save_color_scheme_visualization(cs_dark, output)
 
     os.makedirs('output/syntax-highlighting-themes/', exist_ok=True)
-    sh_light['metadata']['name'] = f'GitHub SSY/{numbering} {name} Light'
+    sh_light['metadata']['name'] = f'{sh_basename} SSY/{numbering} {name} Light'
     sh_light['metadata']['copyright'] += sh_copyright_lines
-    with open(f'output/syntax-highlighting-themes/GitHubAdapt_{numbering}{name}_Light.theme', 'w', encoding='utf-8') as output:
+    with open(f'output/syntax-highlighting-themes/{sh_basename}Adapt_{numbering}{name}_Light.theme', 'w', encoding='utf-8') as output:
         json.dump(sh_light, output, ensure_ascii=False, indent='    ')
-    sh_dark['metadata']['name'] = f'GitHub SSY/{numbering} {name} Dark'
+    sh_dark['metadata']['name'] = f'{sh_basename} SSY/{numbering} {name} Dark'
     sh_dark['metadata']['copyright'] += sh_copyright_lines
-    with open(f'output/syntax-highlighting-themes/GitHubAdapt_{numbering}{name}_Dark.theme', 'w', encoding='utf-8') as output:
+    with open(f'output/syntax-highlighting-themes/{sh_basename}Adapt_{numbering}{name}_Dark.theme', 'w', encoding='utf-8') as output:
         json.dump(sh_dark, output, ensure_ascii=False, indent='    ')
 
 def param_probe(

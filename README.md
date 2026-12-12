@@ -24,13 +24,14 @@ For KDE Plasma color scheme:
 - Keeps the hue and saturation of the new accent color, while fixing its lightness, so the color will never appear too bright or too dark.
 - Also recolors "active" text foreground colors according to the new accent color.
 - Stays loyal to the color formulation of the Breeze theme.
-- Preserves the "link", "visited", "negative", "neutral", and "positive" functional colors (not recolored).
+- Hue-rotates the "link", "visited", "negative", "neutral", and "positive" functional colors together to ensure they are distinguishable.
 - Ensures that the foreground color of selected items are always white (or for functional colors, brighter than the background).
 - Ensures that foreground colors have good contrast with the normal-state background colors.
 - Also recolors all the subtly blue-tinted grayish colors according to the new accent color, so the UI will have consistent tints derived from the chosen accent color and not leftovers of the blueish default theme.
 
-For syntax highlighting themes (GitHub theme is chosen instead of Breeze because I find it visually cleaner):
+For syntax highlighting themes (Also Breeze but with a -150deg initial hue rotate):
 
+- Everything is hue-rotated together with theme accent.
 - Modifies background and selection background color to match the corresponding KDE Plasma color scheme exactly.
   (This is what makes KWrite and Kate automatically select the adapted highlighting theme based on the color scheme)
 - Modifies code folding color to match color scheme's alternate selection background color (a dimmer version of the selection background color).

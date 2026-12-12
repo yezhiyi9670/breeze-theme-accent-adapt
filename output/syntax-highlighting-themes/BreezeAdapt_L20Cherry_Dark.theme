@@ -1,0 +1,472 @@
+{
+    "metadata": {
+        "copyright": [
+            "SPDX-FileCopyrightText: 2016 Volker Krause <vkrause@kde.org>",
+            "SPDX-FileCopyrightText: 2016 Dominik Haumann <dhaumann@kde.org>",
+            "SPDX-FileCopyrightText: 2026 KMnO4y_Fish <yezhiyi0562@foxmail.com>"
+        ],
+        "license": "SPDX-License-Identifier: MIT",
+        "revision": 11,
+        "name": "Breeze SSY/L20 Cherry Dark"
+    },
+    "text-styles": {
+        "Normal": {
+            "text-color": "#d6ccc4",
+            "selected-text-color": "#fcfcfc",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strike-through": false
+        },
+        "Keyword": {
+            "text-color": "#d6ccc4",
+            "selected-text-color": "#fcfcfc",
+            "bold": true
+        },
+        "Function": {
+            "text-color": "#4863be",
+            "selected-text-color": "#e7f2ff"
+        },
+        "Variable": {
+            "text-color": "#48b362",
+            "selected-text-color": "#d3fed9"
+        },
+        "ControlFlow": {
+            "text-color": "#feb4a5",
+            "selected-text-color": "#ffece8",
+            "bold": true
+        },
+        "Operator": {
+            "text-color": "#757430",
+            "selected-text-color": "#f3f4cd"
+        },
+        "BuiltIn": {
+            "text-color": "#6c9e7d",
+            "selected-text-color": "#e4f6e9"
+        },
+        "Extension": {
+            "text-color": "#00a9b4",
+            "selected-text-color": "#fcfcfc",
+            "bold": true
+        },
+        "Preprocessor": {
+            "text-color": "#9e98e0",
+            "selected-text-color": "#efeffb"
+        },
+        "Attribute": {
+            "text-color": "#28898a",
+            "selected-text-color": "#ffece8"
+        },
+        "Char": {
+            "text-color": "#2ab9b2",
+            "selected-text-color": "#ccfcf8"
+        },
+        "SpecialChar": {
+            "text-color": "#2ab9b2",
+            "selected-text-color": "#ccfcf8"
+        },
+        "String": {
+            "text-color": "#eb35c4",
+            "selected-text-color": "#fdeaf7"
+        },
+        "VerbatimString": {
+            "text-color": "#c93bb8",
+            "selected-text-color": "#fbebf7"
+        },
+        "SpecialString": {
+            "text-color": "#c93bb8",
+            "selected-text-color": "#fbebf7"
+        },
+        "Import": {
+            "text-color": "#9e98e0",
+            "selected-text-color": "#efeffb"
+        },
+        "DataType": {
+            "text-color": "#28898a",
+            "selected-text-color": "#ffece8"
+        },
+        "DecVal": {
+            "text-color": "#ff5b90",
+            "selected-text-color": "#ffebef"
+        },
+        "BaseN": {
+            "text-color": "#ff5b90",
+            "selected-text-color": "#ffebef"
+        },
+        "Float": {
+            "text-color": "#ff5b90",
+            "selected-text-color": "#ffebef"
+        },
+        "Constant": {
+            "text-color": "#48b362",
+            "selected-text-color": "#d3fed9",
+            "bold": true
+        },
+        "Comment": {
+            "text-color": "#7a7c7c",
+            "selected-text-color": "#fcfcfc"
+        },
+        "Documentation": {
+            "text-color": "#972d8d",
+            "selected-text-color": "#fbebf7"
+        },
+        "Annotation": {
+            "text-color": "#757430",
+            "selected-text-color": "#f3f4cd"
+        },
+        "CommentVar": {
+            "text-color": "#828c85",
+            "selected-text-color": "#fcfcfc"
+        },
+        "RegionMarker": {
+            "text-color": "#28898a",
+            "selected-text-color": "#ccfcf8",
+            "background-color": "#153042"
+        },
+        "Information": {
+            "text-color": "#e4006d",
+            "selected-text-color": "#ffebef"
+        },
+        "Warning": {
+            "text-color": "#c93bb8",
+            "selected-text-color": "#fbebf7"
+        },
+        "Alert": {
+            "text-color": "#ecbb45",
+            "selected-text-color": "#feefd1",
+            "background-color": "#4d1f24",
+            "bold": true
+        },
+        "Error": {
+            "text-color": "#c93bb8",
+            "selected-text-color": "#fbebf7",
+            "underline": true
+        },
+        "Others": {
+            "text-color": "#9e98e0",
+            "selected-text-color": "#efeffb"
+        }
+    },
+    "custom-styles": {
+        "CSV": {
+            "Column 1": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 1 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5 Separator": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7 Separator": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8 Separator": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            }
+        },
+        "TSV": {
+            "Column 1": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 1 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5 Separator": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7 Separator": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8 Separator": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            }
+        },
+        "CSV (semicolon)": {
+            "Column 1": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 1 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5 Separator": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7 Separator": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8 Separator": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            }
+        },
+        "CSV (whitespace)": {
+            "Column 1": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 1 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5 Separator": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7 Separator": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8 Separator": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            }
+        },
+        "CSV (pipe)": {
+            "Column 1": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 1 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 4 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            },
+            "Column 5 Separator": {
+                "selected-text-color": "#fcfcfc",
+                "text-color": "#d6ccc4"
+            },
+            "Column 6 Separator": {
+                "selected-text-color": "#ccfcf8",
+                "text-color": "#2ab9b2"
+            },
+            "Column 7 Separator": {
+                "selected-text-color": "#fdeaf7",
+                "text-color": "#eb35c4"
+            },
+            "Column 8 Separator": {
+                "selected-text-color": "#e4f6e9",
+                "text-color": "#6c9e7d"
+            },
+            "Column 9 Separator": {
+                "selected-text-color": "#e7f2ff",
+                "text-color": "#4863be"
+            }
+        }
+    },
+    "editor-colors": {
+        "BackgroundColor": "#171516",
+        "CodeFolding": "#783366",
+        "BracketMatching": "#000000",
+        "CurrentLine": "#292f2f",
+        "IconBorder": "#2f3738",
+        "IndentationLine": "#384041",
+        "LineNumbers": "#7a7c7c",
+        "CurrentLineNumber": "#a4a6a7",
+        "MarkBookmark": "#004756",
+        "MarkBreakpointActive": "#801061",
+        "MarkBreakpointReached": "#965850",
+        "MarkBreakpointDisabled": "#4822c4",
+        "MarkExecution": "#4c4e4f",
+        "MarkWarning": "#ff5b90",
+        "MarkError": "#c93bb8",
+        "ModifiedLines": "#d10077",
+        "ReplaceHighlight": "#ac691d",
+        "SavedLines": "#756e80",
+        "SearchHighlight": "#3b4b50",
+        "TextSelection": "#c94ca6",
+        "Separator": "#3e4444",
+        "SpellChecking": "#bd1c8e",
+        "TabMarker": "#333333",
+        "TemplateBackground": "#2f3738",
+        "TemplatePlaceholder": "#3031a0",
+        "TemplateFocusedPlaceholder": "#3031a0",
+        "TemplateReadOnlyPlaceholder": "#451f43",
+        "WordWrapMarker": "#384041"
+    }
+}

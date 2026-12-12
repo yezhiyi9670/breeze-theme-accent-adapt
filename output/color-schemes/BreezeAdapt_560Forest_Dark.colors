@@ -35,12 +35,12 @@ DecorationFocus=102,147,65
 DecorationHover=102,147,65
 ForegroundActive=190,240,153
 ForegroundInactive=162,170,162
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=49,176,58
+ForegroundNegative=103,114,234
+ForegroundNeutral=191,118,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=227,108,21
+ForegroundVisited=58,134,148
 
 [Colors:Complementary]
 BackgroundAlternate=66,89,44
@@ -49,12 +49,12 @@ DecorationFocus=102,147,65
 DecorationHover=102,147,65
 ForegroundActive=190,240,153
 ForegroundInactive=162,170,162
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=49,176,58
+ForegroundNegative=103,114,234
+ForegroundNeutral=191,118,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=227,108,21
+ForegroundVisited=58,134,148
 
 [Colors:Header]
 BackgroundAlternate=33,35,33
@@ -63,12 +63,12 @@ DecorationFocus=102,147,65
 DecorationHover=102,147,65
 ForegroundActive=190,240,153
 ForegroundInactive=162,170,162
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=49,176,58
+ForegroundNegative=103,114,234
+ForegroundNeutral=191,118,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=227,108,21
+ForegroundVisited=58,134,148
 
 [Colors:Header][Inactive]
 BackgroundAlternate=41,45,42
@@ -77,12 +77,12 @@ DecorationFocus=102,147,65
 DecorationHover=102,147,65
 ForegroundActive=190,240,153
 ForegroundInactive=162,170,162
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=49,176,58
+ForegroundNegative=103,114,234
+ForegroundNeutral=191,118,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=227,108,21
+ForegroundVisited=58,134,148
 
 [Colors:Selection]
 BackgroundAlternate=66,89,44
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=252,252,252
 ForegroundInactive=208,213,218
-ForegroundLink=254,203,122
-ForegroundNegative=249,197,198
-ForegroundNeutral=255,198,167
+ForegroundLink=251,190,237
+ForegroundNegative=201,211,249
+ForegroundNeutral=226,199,255
 ForegroundNormal=252,252,252
-ForegroundPositive=65,250,144
-ForegroundVisited=228,201,239
+ForegroundPositive=254,199,169
+ForegroundVisited=159,225,238
 
 [Colors:Tooltip]
 BackgroundAlternate=33,35,33
@@ -105,12 +105,12 @@ DecorationFocus=102,147,65
 DecorationHover=102,147,65
 ForegroundActive=190,240,153
 ForegroundInactive=162,170,162
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=49,176,58
+ForegroundNegative=103,114,234
+ForegroundNeutral=191,118,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=227,108,21
+ForegroundVisited=58,134,148
 
 [Colors:View]
 BackgroundAlternate=29,32,30
@@ -119,12 +119,12 @@ DecorationFocus=102,147,65
 DecorationHover=102,147,65
 ForegroundActive=190,240,153
 ForegroundInactive=162,170,162
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=49,176,58
+ForegroundNegative=103,114,234
+ForegroundNeutral=191,118,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=227,108,21
+ForegroundVisited=58,134,148
 
 [Colors:Window]
 BackgroundAlternate=41,45,42
@@ -133,12 +133,12 @@ DecorationFocus=102,147,65
 DecorationHover=102,147,65
 ForegroundActive=190,240,153
 ForegroundInactive=162,170,162
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=49,176,58
+ForegroundNegative=103,114,234
+ForegroundNeutral=191,118,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=227,108,21
+ForegroundVisited=58,134,148
 
 [General]
 ColorScheme=BreezeAdapt_560Forest_Dark

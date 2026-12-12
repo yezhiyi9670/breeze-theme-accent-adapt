@@ -35,12 +35,12 @@ DecorationFocus=85,150,80
 DecorationHover=85,150,80
 ForegroundActive=155,235,148
 ForegroundInactive=162,170,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=32,175,99
+ForegroundNegative=123,105,236
+ForegroundNeutral=215,98,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=214,119,15
+ForegroundVisited=58,132,156
 
 [Colors:Complementary]
 BackgroundAlternate=56,91,51
@@ -49,12 +49,12 @@ DecorationFocus=85,150,80
 DecorationHover=85,150,80
 ForegroundActive=155,235,148
 ForegroundInactive=162,170,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=32,175,99
+ForegroundNegative=123,105,236
+ForegroundNeutral=215,98,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=214,119,15
+ForegroundVisited=58,132,156
 
 [Colors:Header]
 BackgroundAlternate=32,36,34
@@ -63,12 +63,12 @@ DecorationFocus=85,150,80
 DecorationHover=85,150,80
 ForegroundActive=155,235,148
 ForegroundInactive=162,170,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=32,175,99
+ForegroundNegative=123,105,236
+ForegroundNeutral=215,98,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=214,119,15
+ForegroundVisited=58,132,156
 
 [Colors:Header][Inactive]
 BackgroundAlternate=41,45,43
@@ -77,12 +77,12 @@ DecorationFocus=85,150,80
 DecorationHover=85,150,80
 ForegroundActive=155,235,148
 ForegroundInactive=162,170,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=32,175,99
+ForegroundNegative=123,105,236
+ForegroundNeutral=215,98,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=214,119,15
+ForegroundVisited=58,132,156
 
 [Colors:Selection]
 BackgroundAlternate=56,91,51
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=252,252,252
 ForegroundInactive=208,213,218
-ForegroundLink=254,203,122
-ForegroundNegative=249,198,198
-ForegroundNeutral=255,199,168
+ForegroundLink=253,191,226
+ForegroundNegative=207,208,249
+ForegroundNeutral=238,194,255
 ForegroundNormal=252,252,252
-ForegroundPositive=65,250,144
-ForegroundVisited=228,201,240
+ForegroundPositive=254,200,158
+ForegroundVisited=169,222,242
 
 [Colors:Tooltip]
 BackgroundAlternate=32,36,34
@@ -105,12 +105,12 @@ DecorationFocus=85,150,80
 DecorationHover=85,150,80
 ForegroundActive=155,235,148
 ForegroundInactive=162,170,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=32,175,99
+ForegroundNegative=123,105,236
+ForegroundNeutral=215,98,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=214,119,15
+ForegroundVisited=58,132,156
 
 [Colors:View]
 BackgroundAlternate=29,32,30
@@ -119,12 +119,12 @@ DecorationFocus=85,150,80
 DecorationHover=85,150,80
 ForegroundActive=155,235,148
 ForegroundInactive=162,170,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=32,175,99
+ForegroundNegative=123,105,236
+ForegroundNeutral=215,98,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=214,119,15
+ForegroundVisited=58,132,156
 
 [Colors:Window]
 BackgroundAlternate=41,45,43
@@ -133,12 +133,12 @@ DecorationFocus=85,150,80
 DecorationHover=85,150,80
 ForegroundActive=155,235,148
 ForegroundInactive=162,170,164
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=32,175,99
+ForegroundNegative=123,105,236
+ForegroundNeutral=215,98,255
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=214,119,15
+ForegroundVisited=58,132,156
 
 [General]
 ColorScheme=BreezeAdapt_550Grass_Dark

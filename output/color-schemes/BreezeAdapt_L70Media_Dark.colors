@@ -35,12 +35,12 @@ DecorationFocus=155,98,218
 DecorationHover=155,98,218
 ForegroundActive=142,82,205
 ForegroundInactive=171,166,173
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=202,81,250
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:Complementary]
 BackgroundAlternate=94,61,134
@@ -49,12 +49,12 @@ DecorationFocus=155,98,218
 DecorationHover=155,98,218
 ForegroundActive=142,82,205
 ForegroundInactive=171,166,173
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=202,81,250
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:Header]
 BackgroundAlternate=36,34,37
@@ -63,12 +63,12 @@ DecorationFocus=155,98,218
 DecorationHover=155,98,218
 ForegroundActive=142,82,205
 ForegroundInactive=171,166,173
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=202,81,250
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:Header][Inactive]
 BackgroundAlternate=46,43,46
@@ -77,12 +77,12 @@ DecorationFocus=155,98,218
 DecorationHover=155,98,218
 ForegroundActive=142,82,205
 ForegroundInactive=171,166,173
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=202,81,250
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:Selection]
 BackgroundAlternate=94,61,134
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=252,252,252
 ForegroundInactive=208,213,218
-ForegroundLink=254,203,122
-ForegroundNegative=249,197,198
-ForegroundNeutral=255,198,167
+ForegroundLink=74,252,100
+ForegroundNegative=244,208,128
+ForegroundNeutral=203,228,0
 ForegroundNormal=252,252,252
-ForegroundPositive=65,250,144
-ForegroundVisited=228,201,239
+ForegroundPositive=143,226,254
+ForegroundVisited=244,200,197
 
 [Colors:Tooltip]
 BackgroundAlternate=36,34,37
@@ -105,12 +105,12 @@ DecorationFocus=155,98,218
 DecorationHover=155,98,218
 ForegroundActive=142,82,205
 ForegroundInactive=171,166,173
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=202,81,250
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:View]
 BackgroundAlternate=32,30,32
@@ -119,12 +119,12 @@ DecorationFocus=155,98,218
 DecorationHover=155,98,218
 ForegroundActive=142,82,205
 ForegroundInactive=171,166,173
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=202,81,250
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:Window]
 BackgroundAlternate=46,43,46
@@ -133,12 +133,12 @@ DecorationFocus=155,98,218
 DecorationHover=155,98,218
 ForegroundActive=142,82,205
 ForegroundInactive=171,166,173
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=202,81,250
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [General]
 ColorScheme=BreezeAdapt_L70Media_Dark

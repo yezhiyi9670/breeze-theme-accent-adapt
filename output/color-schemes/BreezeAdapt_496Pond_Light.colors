@@ -35,12 +35,12 @@ DecorationFocus=73,180,149
 DecorationHover=73,180,149
 ForegroundActive=80,191,160
 ForegroundInactive=111,127,124
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=44,139,121
+ForegroundNegative=177,73,219
+ForegroundNeutral=255,74,192
 ForegroundNormal=35,39,38
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=181,141,13
+ForegroundVisited=67,125,184
 
 [Colors:Complementary]
 BackgroundAlternate=28,30,29
@@ -49,12 +49,12 @@ DecorationFocus=58,150,124
 DecorationHover=58,150,124
 ForegroundActive=141,242,210
 ForegroundInactive=160,171,169
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=16,170,154
+ForegroundNegative=177,73,219
+ForegroundNeutral=255,74,192
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=181,141,13
+ForegroundVisited=67,125,184
 
 [Colors:Header]
 BackgroundAlternate=239,240,240
@@ -63,12 +63,12 @@ DecorationFocus=73,180,149
 DecorationHover=73,180,149
 ForegroundActive=64,162,134
 ForegroundInactive=111,127,124
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=221,103,0
+ForegroundLink=44,139,121
+ForegroundNegative=177,73,219
+ForegroundNeutral=245,0,179
 ForegroundNormal=35,39,38
-ForegroundPositive=38,168,93
-ForegroundVisited=155,89,182
+ForegroundPositive=175,136,12
+ForegroundVisited=67,125,184
 
 [Colors:Header][Inactive]
 BackgroundAlternate=227,229,229
@@ -77,12 +77,12 @@ DecorationFocus=73,180,149
 DecorationHover=73,180,149
 ForegroundActive=73,179,149
 ForegroundInactive=111,127,124
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=244,115,0
+ForegroundLink=44,139,121
+ForegroundNegative=177,73,219
+ForegroundNeutral=255,68,191
 ForegroundNormal=35,39,38
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=181,141,13
+ForegroundVisited=67,125,184
 
 [Colors:Selection]
 BackgroundAlternate=124,228,205
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=255,255,255
 ForegroundInactive=239,241,244
-ForegroundLink=255,239,214
-ForegroundNegative=253,236,236
-ForegroundNeutral=255,237,227
+ForegroundLink=255,236,237
+ForegroundNegative=246,237,252
+ForegroundNeutral=255,234,245
 ForegroundNormal=255,255,255
-ForegroundPositive=208,255,220
-ForegroundVisited=246,237,250
+ForegroundPositive=255,240,203
+ForegroundVisited=233,242,251
 
 [Colors:Tooltip]
 BackgroundAlternate=239,240,240
@@ -105,12 +105,12 @@ DecorationFocus=73,180,149
 DecorationHover=73,180,149
 ForegroundActive=77,186,155
 ForegroundInactive=111,127,124
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=44,139,121
+ForegroundNegative=177,73,219
+ForegroundNeutral=255,74,192
 ForegroundNormal=35,39,38
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=181,141,13
+ForegroundVisited=67,125,184
 
 [Colors:View]
 BackgroundAlternate=247,247,247
@@ -119,12 +119,12 @@ DecorationFocus=73,180,149
 DecorationHover=73,180,149
 ForegroundActive=82,195,162
 ForegroundInactive=111,127,124
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=44,139,121
+ForegroundNegative=177,73,219
+ForegroundNeutral=255,74,192
 ForegroundNormal=35,39,38
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=181,141,13
+ForegroundVisited=67,125,184
 
 [Colors:Window]
 BackgroundAlternate=227,229,229
@@ -133,12 +133,12 @@ DecorationFocus=73,180,149
 DecorationHover=73,180,149
 ForegroundActive=73,179,149
 ForegroundInactive=111,127,124
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=244,115,0
+ForegroundLink=44,139,121
+ForegroundNegative=177,73,219
+ForegroundNeutral=255,68,191
 ForegroundNormal=35,39,38
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=181,141,13
+ForegroundVisited=67,125,184
 
 [General]
 ColorScheme=BreezeAdapt_496Pond_Light

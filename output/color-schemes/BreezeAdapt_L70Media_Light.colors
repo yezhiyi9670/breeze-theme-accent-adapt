@@ -35,12 +35,12 @@ DecorationFocus=178,132,233
 DecorationHover=178,132,233
 ForegroundActive=142,82,205
 ForegroundInactive=129,120,133
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=158,73,210
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=39,37,40
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:Complementary]
 BackgroundAlternate=30,29,32
@@ -49,12 +49,12 @@ DecorationFocus=155,98,218
 DecorationHover=155,98,218
 ForegroundActive=142,82,205
 ForegroundInactive=171,166,173
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=202,81,250
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:Header]
 BackgroundAlternate=240,240,241
@@ -63,12 +63,12 @@ DecorationFocus=178,132,233
 DecorationHover=178,132,233
 ForegroundActive=142,82,205
 ForegroundInactive=129,120,133
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=221,103,0
+ForegroundLink=158,73,210
+ForegroundNegative=159,124,33
+ForegroundNeutral=136,153,0
 ForegroundNormal=39,37,40
-ForegroundPositive=38,168,93
-ForegroundVisited=155,89,182
+ForegroundPositive=16,158,191
+ForegroundVisited=186,86,84
 
 [Colors:Header][Inactive]
 BackgroundAlternate=230,228,230
@@ -77,12 +77,12 @@ DecorationFocus=178,132,233
 DecorationHover=178,132,233
 ForegroundActive=142,82,205
 ForegroundInactive=129,120,133
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=244,115,0
+ForegroundLink=158,73,210
+ForegroundNegative=159,124,33
+ForegroundNeutral=151,169,0
 ForegroundNormal=39,37,40
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:Selection]
 BackgroundAlternate=220,193,242
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=255,255,255
 ForegroundInactive=238,241,243
-ForegroundLink=255,238,213
-ForegroundNegative=253,236,236
-ForegroundNeutral=255,236,226
+ForegroundLink=210,255,211
+ForegroundNegative=252,239,212
+ForegroundNeutral=232,255,119
 ForegroundNormal=255,255,255
-ForegroundPositive=207,255,219
-ForegroundVisited=246,237,250
+ForegroundPositive=220,246,255
+ForegroundVisited=251,237,235
 
 [Colors:Tooltip]
 BackgroundAlternate=240,240,241
@@ -105,12 +105,12 @@ DecorationFocus=178,132,233
 DecorationHover=178,132,233
 ForegroundActive=142,82,205
 ForegroundInactive=129,120,133
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=158,73,210
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=39,37,40
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:View]
 BackgroundAlternate=247,247,247
@@ -119,12 +119,12 @@ DecorationFocus=178,132,233
 DecorationHover=178,132,233
 ForegroundActive=142,82,205
 ForegroundInactive=129,120,133
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=158,73,210
+ForegroundNegative=159,124,33
+ForegroundNeutral=152,171,0
 ForegroundNormal=39,37,40
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [Colors:Window]
 BackgroundAlternate=230,228,230
@@ -133,12 +133,12 @@ DecorationFocus=178,132,233
 DecorationHover=178,132,233
 ForegroundActive=142,82,205
 ForegroundInactive=129,120,133
-ForegroundLink=41,128,185
-ForegroundNegative=218,68,83
-ForegroundNeutral=244,115,0
+ForegroundLink=158,73,210
+ForegroundNegative=159,124,33
+ForegroundNeutral=151,169,0
 ForegroundNormal=39,37,40
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=17,163,197
+ForegroundVisited=186,86,84
 
 [General]
 ColorScheme=BreezeAdapt_L70Media_Light

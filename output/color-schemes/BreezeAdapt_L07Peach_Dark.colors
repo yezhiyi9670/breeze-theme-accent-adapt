@@ -35,12 +35,12 @@ DecorationFocus=211,77,121
 DecorationHover=211,77,121
 ForegroundActive=222,88,131
 ForegroundInactive=175,165,165
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,69,105
+ForegroundNegative=69,150,80
+ForegroundNeutral=0,185,158
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=128,130,252
+ForegroundVisited=147,116,55
 
 [Colors:Complementary]
 BackgroundAlternate=126,52,77
@@ -49,12 +49,12 @@ DecorationFocus=211,77,121
 DecorationHover=211,77,121
 ForegroundActive=222,88,131
 ForegroundInactive=175,165,165
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,69,105
+ForegroundNegative=69,150,80
+ForegroundNeutral=0,185,158
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=128,130,252
+ForegroundVisited=147,116,55
 
 [Colors:Header]
 BackgroundAlternate=38,33,33
@@ -63,12 +63,12 @@ DecorationFocus=211,77,121
 DecorationHover=211,77,121
 ForegroundActive=222,88,131
 ForegroundInactive=175,165,165
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,69,105
+ForegroundNegative=69,150,80
+ForegroundNeutral=0,185,158
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=128,130,252
+ForegroundVisited=147,116,55
 
 [Colors:Header][Inactive]
 BackgroundAlternate=47,42,42
@@ -77,12 +77,12 @@ DecorationFocus=211,77,121
 DecorationHover=211,77,121
 ForegroundActive=222,88,131
 ForegroundInactive=175,165,165
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,69,105
+ForegroundNegative=69,150,80
+ForegroundNeutral=0,185,158
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=128,130,252
+ForegroundVisited=147,116,55
 
 [Colors:Selection]
 BackgroundAlternate=126,52,77
@@ -91,12 +91,12 @@ DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=252,252,252
 ForegroundInactive=208,213,218
-ForegroundLink=254,203,123
-ForegroundNegative=249,198,198
-ForegroundNeutral=255,199,168
+ForegroundLink=84,236,252
+ForegroundNegative=146,239,150
+ForegroundNeutral=0,246,211
 ForegroundNormal=252,252,252
-ForegroundPositive=66,250,144
-ForegroundVisited=228,202,240
+ForegroundPositive=204,209,254
+ForegroundVisited=238,208,154
 
 [Colors:Tooltip]
 BackgroundAlternate=38,33,33
@@ -105,12 +105,12 @@ DecorationFocus=211,77,121
 DecorationHover=211,77,121
 ForegroundActive=222,88,131
 ForegroundInactive=175,165,165
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,69,105
+ForegroundNegative=69,150,80
+ForegroundNeutral=0,185,158
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=128,130,252
+ForegroundVisited=147,116,55
 
 [Colors:View]
 BackgroundAlternate=33,30,30
@@ -119,12 +119,12 @@ DecorationFocus=211,77,121
 DecorationHover=211,77,121
 ForegroundActive=222,88,131
 ForegroundInactive=175,165,165
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,69,105
+ForegroundNegative=69,150,80
+ForegroundNeutral=0,185,158
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=128,130,252
+ForegroundVisited=147,116,55
 
 [Colors:Window]
 BackgroundAlternate=47,42,42
@@ -133,12 +133,12 @@ DecorationFocus=211,77,121
 DecorationHover=211,77,121
 ForegroundActive=222,88,131
 ForegroundInactive=175,165,165
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
+ForegroundLink=251,69,105
+ForegroundNegative=69,150,80
+ForegroundNeutral=0,185,158
 ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+ForegroundPositive=128,130,252
+ForegroundVisited=147,116,55
 
 [General]
 ColorScheme=BreezeAdapt_L07Peach_Dark
