@@ -12,9 +12,8 @@ Mainly there because the Plasma's built-in custom accent color feature does not 
 
 👉 [Files and visualization of adapted color schemes](./output/)
 
-![screenshot 1](./screenshots/1.png)
-![screenshot 2](./screenshots/2.png)
-![screenshot 3](./screenshots/3.png)
+![Color themes screenshot](./screenshots/colors.png)
+![Syntax highlighting themes](./screenshots/highlighting.png)
 
 ## What the adaptation does
 
