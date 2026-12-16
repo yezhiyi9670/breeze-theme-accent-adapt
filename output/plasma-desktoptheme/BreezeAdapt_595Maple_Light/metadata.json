@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "kde-artists@kde.org",
+                "Name": "KDE Visual Design Group",
+                "Name[zh_CN]": "KDE 视觉设计团队"
+            },
+            {
+                "Email": "yezhiyi0562@foxmail.com",
+                "Name": "KMnO4y_Fish"
+            }
+        ],
+        "Description": "Accent-adapted Breeze theme",
+        "License": "LGPL",
+        "Id": "BreezeAdapt_595Maple_Light",
+        "Name": "Breeze SSY/595 Maple Light",
+        "Name[zh_CN]": "Breeze SSY/595 Maple 微风枫叶浅色"
+    },
+    "X-Plasma-API": "5.0"
+}

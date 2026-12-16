@@ -10,7 +10,11 @@ BASE_SATURATION = 0.73
 os.chdir(os.path.dirname(__file__))
 
 def main():
-    for dist_path in ['output/color-schemes', 'output/syntax-highlighting-themes']:
+    for dist_path in [
+        'output/color-schemes',
+        'output/syntax-highlighting-themes',
+        'output/plasma-desktoptheme',
+    ]:
         if os.path.exists(dist_path):
             print('Remove:', dist_path)
             shutil.rmtree(dist_path)
@@ -69,6 +73,10 @@ def derive_accent(
         for s in open('input/syntax-highlighting-themes/copyright_extra_lines.txt', 'r', encoding='utf-8').readlines()
         if s.strip() != ''
     ]
+    with open(f'input/plasma-desktoptheme/template/metadata.json', 'r', encoding='utf-8') as source:
+        dt_metadata = json.load(source)
+    with open(f'input/plasma-desktoptheme/template/plasmarc', 'r', encoding='utf-8') as source:
+        dt_plasmarc = source.read()
 
     orig_accent_l = cs_light.color_sets['Colors:Selection'].background_normal
     orig_accent_d = cs_dark.color_sets['Colors:Selection'].background_normal
@@ -322,6 +330,19 @@ def derive_accent(
         dump_color_scheme(cs_light, output)
     with open('output/color-schemes/' + cs_light.general.color_scheme + '.png', 'wb') as output:
         save_color_scheme_visualization(cs_light, output)
+    os.makedirs(f'output/plasma-desktoptheme/{cs_light.general.color_scheme}', exist_ok=True)
+    dt_metadata['KPlugin']['Id'] = cs_light.general.color_scheme
+    dt_metadata['KPlugin']['Name'] = cs_light.general.name
+    dt_metadata['KPlugin']['Name[zh_CN]'] = cs_light.general.name_translations['zh_CN']
+    json.dump(
+        dt_metadata,
+        open(f'output/plasma-desktoptheme/{cs_light.general.color_scheme}/metadata.json', 'w', encoding='utf-8'),
+        ensure_ascii=False,
+        indent='    ',
+    )
+    open(f'output/plasma-desktoptheme/{cs_light.general.color_scheme}/plasmarc', 'w', encoding='utf-8').write(dt_plasmarc)
+    with open(f'output/plasma-desktoptheme/{cs_light.general.color_scheme}/colors', 'w', encoding='utf-8') as output:
+        dump_color_scheme(cs_light, output)
 
     cs_dark.general.color_scheme = f'BreezeAdapt_{numbering}{name}_Dark'
     cs_dark.general.accent_color = accent
@@ -333,6 +354,27 @@ def derive_accent(
         dump_color_scheme(cs_dark, output)
     with open('output/color-schemes/' + cs_dark.general.color_scheme + '.png', 'wb') as output:
         save_color_scheme_visualization(cs_dark, output)
+    if True:
+        # To enhance taskbar contrast:
+        cs_dark.color_sets['Colors:Selection'].background_normal = selection_background_l
+        for (key, value) in cs_dark.color_sets.items():
+            if key == 'Colors:Selection':
+                continue
+            value.decoration_focus = focus_decoration_l
+            value.decoration_hover = hover_decoration_l
+    os.makedirs(f'output/plasma-desktoptheme/{cs_dark.general.color_scheme}', exist_ok=True)
+    dt_metadata['KPlugin']['Id'] = cs_dark.general.color_scheme
+    dt_metadata['KPlugin']['Name'] = cs_dark.general.name
+    dt_metadata['KPlugin']['Name[zh_CN]'] = cs_dark.general.name_translations['zh_CN']
+    json.dump(
+        dt_metadata,
+        open(f'output/plasma-desktoptheme/{cs_dark.general.color_scheme}/metadata.json', 'w', encoding='utf-8'),
+        ensure_ascii=False,
+        indent='    ',
+    )
+    open(f'output/plasma-desktoptheme/{cs_dark.general.color_scheme}/plasmarc', 'w', encoding='utf-8').write(dt_plasmarc)
+    with open(f'output/plasma-desktoptheme/{cs_dark.general.color_scheme}/colors', 'w', encoding='utf-8') as output:
+        dump_color_scheme(cs_dark, output)
 
     os.makedirs('output/syntax-highlighting-themes/', exist_ok=True)
     sh_light['metadata']['name'] = f'{sh_basename} SSY/{numbering} {name} Light'
@@ -343,6 +385,9 @@ def derive_accent(
     sh_dark['metadata']['copyright'] += sh_copyright_lines
     with open(f'output/syntax-highlighting-themes/{sh_basename}Adapt_{numbering}{name}_Dark.theme', 'w', encoding='utf-8') as output:
         json.dump(sh_dark, output, ensure_ascii=False, indent='    ')
+
+    
+
 
 def param_probe(
     accent: Color,

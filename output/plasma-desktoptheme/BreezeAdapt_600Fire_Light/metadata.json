@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "kde-artists@kde.org",
+                "Name": "KDE Visual Design Group",
+                "Name[zh_CN]": "KDE 视觉设计团队"
+            },
+            {
+                "Email": "yezhiyi0562@foxmail.com",
+                "Name": "KMnO4y_Fish"
+            }
+        ],
+        "Description": "Accent-adapted Breeze theme",
+        "License": "LGPL",
+        "Id": "BreezeAdapt_600Fire_Light",
+        "Name": "Breeze SSY/600 Fire Light",
+        "Name[zh_CN]": "Breeze SSY/600 Fire 微风烈火浅色"
+    },
+    "X-Plasma-API": "5.0"
+}
