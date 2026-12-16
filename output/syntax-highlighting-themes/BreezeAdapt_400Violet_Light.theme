@@ -468,7 +468,7 @@
         "Separator": "#d5d5d5",
         "SpellChecking": "#815f00",
         "TabMarker": "#d2d2d2",
-        "TemplateBackground": "#d3d3cf",
+        "TemplateBackground": "#d3d3d0",
         "TemplatePlaceholder": "#c0f1f9",
         "TemplateFocusedPlaceholder": "#67d3e3",
         "TemplateReadOnlyPlaceholder": "#f4e8db",

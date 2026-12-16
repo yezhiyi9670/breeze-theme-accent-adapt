@@ -443,9 +443,9 @@
         "BackgroundColor": "#141617",
         "CodeFolding": "#265a5f",
         "BracketMatching": "#000000",
-        "CurrentLine": "#292f30",
-        "IconBorder": "#303739",
-        "IndentationLine": "#394042",
+        "CurrentLine": "#2a2f30",
+        "IconBorder": "#313738",
+        "IndentationLine": "#3a4041",
         "LineNumbers": "#7a7c7c",
         "CurrentLineNumber": "#a4a6a8",
         "MarkBookmark": "#004560",
@@ -458,15 +458,15 @@
         "ModifiedLines": "#d60051",
         "ReplaceHighlight": "#9e721e",
         "SavedLines": "#63750a",
-        "SearchHighlight": "#3c4a53",
+        "SearchHighlight": "#3e4a51",
         "TextSelection": "#34939d",
-        "Separator": "#3e4445",
+        "Separator": "#3f4445",
         "SpellChecking": "#c41f6e",
         "TabMarker": "#4d4d4d",
-        "TemplateBackground": "#303739",
+        "TemplateBackground": "#313738",
         "TemplatePlaceholder": "#27340d",
         "TemplateFocusedPlaceholder": "#27340d",
         "TemplateReadOnlyPlaceholder": "#4a1e39",
-        "WordWrapMarker": "#394042"
+        "WordWrapMarker": "#3a4041"
     }
 }

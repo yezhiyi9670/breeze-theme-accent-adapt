@@ -70,6 +70,9 @@ def derive_accent(
         if s.strip() != ''
     ]
 
+    orig_accent_l = cs_light.color_sets['Colors:Selection'].background_normal
+    orig_accent_d = cs_dark.color_sets['Colors:Selection'].background_normal
+
     # param_probe(cs_light.color_sets['Colors:Selection'].background_normal, {
     #     'text_normal_l': cs_light.color_sets['Colors:View'].foreground_normal,
     #     'text_active_l': cs_light.color_sets['Colors:View'].foreground_active,
@@ -259,13 +262,23 @@ def derive_accent(
     # Hue-rotate everything
     for c in (sh_light, sh_dark):
         sh_relative_hue = sh_relative_hue_l if c is sh_light else sh_relative_hue_d
+        orig_accent = orig_accent_l if c is sh_light else orig_accent_d
         for style in [ c['text-styles'], *c['custom-styles'].values() ]:
             for key, value in style.items():
                 value['selected-text-color'] = Color.parse_hex(value['selected-text-color']).rotate_hue(sh_relative_hue).to_hex()
                 value['text-color'] = Color.parse_hex(value['text-color']).rotate_hue(sh_relative_hue).to_hex()
         for key, value in c['editor-colors'].items():
-            # Treat these as functional colors, rotate according to accent hue delta
-            c['editor-colors'][key] = Color.parse_hex(value).rotate_hue(relative_hue).to_hex()
+            color = Color.parse_hex(value)
+            if color.to_okhsl().saturation < 0.2:
+                # Treat as accent-derived color, rotate according to accent hue delta and apply desaturation
+                c['editor-colors'][key] = color.rotate_hue(relative_hue).mult_saturation(
+                    accent.to_okhsl().saturation / orig_accent.to_okhsl().saturation
+                ).to_hex()
+            elif color.to_okhsl().saturation > 0.4:
+                # Treat as functional color, rotate without applying desaturation
+                c['editor-colors'][key] = color.rotate_hue(relative_hue).to_hex()
+            else:
+                assert False, f'Do not know whether editor color "{key}" is accent-derived or functional: {color.to_okhsl()}'
 
     # Must be exact-match for KWrite to automatically auto-infer the theme
     sh_light['editor-colors']['BackgroundColor'] = cs_light.color_sets['Colors:View'].background_normal.to_hex()

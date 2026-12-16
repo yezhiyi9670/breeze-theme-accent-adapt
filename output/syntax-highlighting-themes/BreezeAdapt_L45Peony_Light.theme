@@ -457,7 +457,7 @@
         "MarkBreakpointActive": "#8d8f00",
         "MarkBreakpointReached": "#d2fffc",
         "MarkBreakpointDisabled": "#f67400",
-        "MarkExecution": "#a49fa0",
+        "MarkExecution": "#a39fa0",
         "MarkWarning": "#27ec9d",
         "MarkError": "#8d8f00",
         "ModifiedLines": "#27ec9d",
